@@ -890,6 +890,10 @@
       .form-grid, .form-grid-3 { grid-template-columns: 1fr; }
     }
   </style>
+
+    <!-- Firebase Compat SDKs for instant cross-device sync (HP <-> Laptop Admin) -->
+    <script src="https://www.gstatic.com/firebasejs/10.14.1/firebase-app-compat.js"></script>
+    <script src="https://www.gstatic.com/firebasejs/10.14.1/firebase-database-compat.js"></script>
 </head>
 <body>
   <header class="topbar">
@@ -969,8 +973,13 @@
         <button type="button" class="tab-btn" id="tabBtnPublic" onclick="switchTab('public')">🗓 Ketersediaan &amp; Jadwal Publik</button>
         <button type="button" class="tab-btn" id="tabBtnAdmin" onclick="openAdminPortal()">🔐 Monitoring &amp; Admin</button>
       </div>
-      <div id="adminStatusBadge" class="admin-pill locked">
-        <span>🔒 Mode Publik</span>
+      <div style="display:flex;align-items:center;gap:8px;flex-wrap:wrap;">
+        <div id="syncStatusBadge" class="admin-pill locked" title="Status sinkronisasi lintas perangkat">
+          <span>⚡ Mode Lokal (Belum Terhubung Cloud)</span>
+        </div>
+        <div id="adminStatusBadge" class="admin-pill locked">
+          <span>🔒 Mode Publik</span>
+        </div>
       </div>
     </nav>
 
@@ -1268,6 +1277,39 @@
       return `${yyyy}-${mm}-${dd}`;
     }
 
+    // =========================================================================
+    // KONFIGURASI FIREBASE REALTIME DATABASE (AGAR HP <-> LAPTOP SINKRON REAL-TIME)
+    // Ganti nilai di bawah sesuai project Firebase kamu, lalu upload ke GitHub!
+    // =========================================================================
+    const FIREBASE_CONFIG = {
+      apiKey: "AIzaSyDqZZ6DyJPgzOP-eQneeu9qBGIAoJR50Yk",
+      authDomain: "peminjaman-sim-uinsu.firebaseapp.com",
+      databaseURL: "https://peminjaman-sim-uinsu-default-rtdb.firebaseio.com",
+      projectId: "peminjaman-sim-uinsu",
+      storageBucket: "peminjaman-sim-uinsu.firebasestorage.app",
+      messagingSenderId: "8820366156",
+      appId: "1:8820366156:web:59c43b24b20bb76918cde9",
+      measurementId: "G-ERG67W2L1F"
+    };
+
+    const isCloudConfigured = Boolean(
+      FIREBASE_CONFIG.databaseURL &&
+      !FIREBASE_CONFIG.databaseURL.startsWith("ISI_") &&
+      FIREBASE_CONFIG.databaseURL.startsWith("https://")
+    );
+
+    let dbRef = null;
+    if (isCloudConfigured && window.firebase) {
+      try {
+        if (!firebase.apps.length) {
+          firebase.initializeApp(FIREBASE_CONFIG);
+        }
+        dbRef = firebase.database().ref("peminjaman_sim_uinsu/loans");
+      } catch (err) {
+        console.warn("Firebase init gagal, fallback ke localStorage:", err);
+      }
+    }
+
     function createSeedData() {
       return {
         isAdminUnlocked: false,
@@ -1296,8 +1338,46 @@
 
     function saveState() {
       try {
-        localStorage.setItem(STORAGE_KEY, JSON.stringify(state));
+        localStorage.setItem(STORAGE_KEY, JSON.stringify({
+          isAdminUnlocked: state.isAdminUnlocked,
+          loans: state.loans
+        }));
       } catch (e) {}
+      if (dbRef) {
+        dbRef.set(state.loans).catch(err => console.error("Gagal simpan ke Firebase:", err));
+      }
+    }
+
+    function initRealtimeSync() {
+      const badge = document.getElementById("syncStatusBadge");
+      if (!dbRef) {
+        if (badge) {
+          badge.className = "admin-pill locked";
+          badge.innerHTML = `<span>⚡ Mode Lokal Perangkat</span>`;
+        }
+        return;
+      }
+
+      if (badge) {
+        badge.className = "admin-pill";
+        badge.innerHTML = `<span>🟢 Cloud Live Sync (HP ↔ Laptop)</span>`;
+      }
+
+      dbRef.on("value", (snapshot) => {
+        const val = snapshot.val();
+        const cloudLoans = Array.isArray(val)
+          ? val.filter(Boolean)
+          : (val && typeof val === "object" ? Object.values(val).filter(Boolean) : []);
+        cloudLoans.sort((a, b) => (b.createdAt || 0) - (a.createdAt || 0));
+        state.loans = cloudLoans;
+        try {
+          localStorage.setItem(STORAGE_KEY, JSON.stringify({
+            isAdminUnlocked: state.isAdminUnlocked,
+            loans: state.loans
+          }));
+        } catch (e) {}
+        renderAll();
+      });
     }
 
     function resetDemoData() {
@@ -2127,6 +2207,7 @@
     setInterval(updateLiveClock, 1000);
     syncAdminView();
     renderAll();
+    initRealtimeSync();
     setInterval(renderLoansTables, 30000);
   </script>
 </body>
