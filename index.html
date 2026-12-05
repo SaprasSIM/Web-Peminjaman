@@ -3,14 +3,14 @@
 <head>
     <meta charset="UTF-8">
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
-    <title>SIM SARPRAS - UIN Sumatera Utara Medan</title>
+    <title>PEMINJAMAN SIM - Sarana & Prasarana UINSU</title>
     <!-- Tailwind CSS -->
     <script src="https://cdn.tailwindcss.com"></script>
     <!-- Google Fonts: Inter -->
     <link href="https://fonts.googleapis.com/css2?family=Inter:wght@300;400;500;600;700;800&display=swap" rel="stylesheet">
     <!-- Font Awesome Icons -->
     <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
-    <!-- QRCode.js Library untuk fitur QR Code langsung di dalam aplikasi -->
+    <!-- QRCode.js Library -->
     <script src="https://cdnjs.cloudflare.com/ajax/libs/qrcodejs/1.0.0/qrcode.min.js"></script>
 
     <script>
@@ -23,11 +23,12 @@
                     colors: {
                         uinsu: {
                             dark: '#0a3622',
-                            primary: '#0f5132',
-                            secondary: '#198754',
+                            primary: '#0F5132',
+                            secondary: '#146c43',
                             light: '#e8f5e9',
-                            gold: '#d4af37',
-                            goldLight: '#f8f0d8'
+                            gold: '#f59e0b',
+                            amberDark: '#D97706',
+                            goldLight: '#fef3c7'
                         }
                     }
                 }
@@ -35,7 +36,6 @@
         }
     </script>
     <style>
-        /* Custom Scrollbar */
         ::-webkit-scrollbar {
             width: 6px;
             height: 6px;
@@ -51,10 +51,10 @@
             background: #94a3b8;
         }
         .fade-in {
-            animation: fadeIn 0.3s ease-in-out;
+            animation: fadeIn 0.25s ease-in-out;
         }
         @keyframes fadeIn {
-            from { opacity: 0; transform: translateY(5px); }
+            from { opacity: 0; transform: translateY(6px); }
             to { opacity: 1; transform: translateY(0); }
         }
     </style>
@@ -70,28 +70,32 @@
             <div class="flex flex-col md:flex-row md:items-center md:justify-between gap-4">
                 <!-- Logo & Judul -->
                 <div class="flex items-center gap-3.5">
-                    <div class="w-12 h-12 rounded-xl bg-white/10 backdrop-blur-sm border border-uinsu-gold/50 flex items-center justify-center shrink-0 shadow-inner">
+                    <div class="w-12 h-12 rounded-xl bg-white/10 backdrop-blur-xs border border-uinsu-gold/60 flex items-center justify-center shrink-0 shadow-inner">
                         <i class="fa-solid fa-building-columns text-2xl text-uinsu-gold"></i>
                     </div>
                     <div>
-                        <div class="flex items-center gap-2">
-                            <span class="px-2 py-0.5 text-[10px] font-bold uppercase tracking-wider bg-uinsu-gold text-uinsu-dark rounded">UIN Sumatera Utara Medan</span>
-                            <span class="text-xs text-emerald-200 hidden sm:inline">• Biro AUPK / Perlengkapan</span>
+                        <div class="flex flex-wrap items-center gap-2">
+                            <span class="px-2 py-0.5 text-[10px] font-bold uppercase tracking-wider bg-uinsu-gold text-slate-950 rounded">UIN Sumatera Utara Medan</span>
+                            <span class="text-xs text-emerald-100/90">• Operasional 07:30 – 18:00 WIB (Maks. 4 Jam)</span>
                         </div>
                         <h1 class="text-lg sm:text-xl font-bold tracking-tight leading-snug mt-0.5">
-                            SIM Peminjaman Sarana & Prasarana
+                            PEMINJAMAN SIM — Sarana & Prasarana
                         </h1>
-                        <p class="text-xs text-emerald-100/90">Sistem Pengelolaan Proyektor (Infocus), Perangkat & Ruangan Kampus</p>
+                        <p class="text-xs text-emerald-100/85">Sistem Pengelolaan Proyektor (Infocus), Perangkat & Ruangan Kampus</p>
                     </div>
                 </div>
 
-                <!-- Mode Switcher & QR Code Button -->
-                <div class="flex items-center gap-2 self-start md:self-center">
-                    <button onclick="openQRModal()" class="flex items-center gap-2 px-3.5 py-2 rounded-lg bg-white/15 hover:bg-white/25 border border-white/20 text-white text-xs sm:text-sm font-medium transition cursor-pointer">
+                <!-- Tombol Aksi Header -->
+                <div class="flex flex-wrap items-center gap-2 self-start md:self-center">
+                    <button type="button" onclick="openQRModal()" class="flex items-center gap-2 px-3.5 py-2 rounded-lg bg-white/15 hover:bg-white/25 border border-white/25 text-white text-xs sm:text-sm font-semibold transition cursor-pointer">
                         <i class="fa-solid fa-qrcode text-uinsu-gold"></i>
-                        <span>QR Akses Laporan</span>
+                        <span>QR Code</span>
                     </button>
-                    <button onclick="resetDemoData()" title="Reset ke data contoh awal" class="flex items-center gap-1.5 px-3 py-2 rounded-lg bg-uinsu-dark/60 hover:bg-uinsu-dark text-emerald-200 hover:text-white text-xs font-medium transition border border-emerald-700/50 cursor-pointer">
+                    <button type="button" id="header-admin-btn" onclick="handleAdminNavClick()" class="flex items-center gap-2 px-3.5 py-2 rounded-lg bg-uinsu-amberDark hover:bg-amber-600 text-white text-xs sm:text-sm font-semibold transition shadow-sm cursor-pointer">
+                        <i id="header-admin-icon" class="fa-solid fa-lock"></i>
+                        <span id="header-admin-label">Portal Admin</span>
+                    </button>
+                    <button type="button" onclick="resetDemoData()" title="Reset ke data contoh awal" class="flex items-center gap-1.5 px-3 py-2 rounded-lg bg-uinsu-dark/70 hover:bg-uinsu-dark text-emerald-100 hover:text-white text-xs font-medium transition border border-emerald-700/60 cursor-pointer">
                         <i class="fa-solid fa-rotate-right"></i>
                         <span class="hidden sm:inline">Reset Demo</span>
                     </button>
@@ -105,16 +109,15 @@
 
         <!-- Ringkasan Statistik (Cards) -->
         <section aria-label="Ringkasan Statistik" class="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-4 gap-4">
-            <!-- Card 1 -->
-            <div class="bg-white rounded-2xl p-5 shadow-sm border border-slate-200/80 flex items-center justify-between hover:shadow-md transition">
+            <div class="bg-white rounded-2xl p-5 shadow-xs border border-slate-200/80 flex items-center justify-between hover:shadow-md transition">
                 <div>
                     <p class="text-xs font-semibold uppercase tracking-wider text-slate-400">Proyektor Tersedia</p>
                     <div class="flex items-baseline gap-2 mt-1">
                         <h2 id="stat-proj-ready" class="text-3xl font-extrabold text-uinsu-primary">0</h2>
                         <span id="stat-proj-total" class="text-xs font-medium text-slate-500">/ 0 Unit</span>
                     </div>
-                    <p class="text-xs text-emerald-600 mt-1.5 flex items-center gap-1 font-medium">
-                        <i class="fa-solid fa-circle-check"></i> Siap dipinjam
+                    <p class="text-xs text-emerald-700 mt-1.5 flex items-center gap-1 font-medium">
+                        <i class="fa-solid fa-circle-check"></i> Siap digunakan
                     </p>
                 </div>
                 <div class="w-12 h-12 rounded-2xl bg-emerald-50 text-uinsu-secondary flex items-center justify-center text-xl">
@@ -122,16 +125,15 @@
                 </div>
             </div>
 
-            <!-- Card 2 -->
-            <div class="bg-white rounded-2xl p-5 shadow-sm border border-slate-200/80 flex items-center justify-between hover:shadow-md transition">
+            <div class="bg-white rounded-2xl p-5 shadow-xs border border-slate-200/80 flex items-center justify-between hover:shadow-md transition">
                 <div>
                     <p class="text-xs font-semibold uppercase tracking-wider text-slate-400">Sedang Dipinjam</p>
                     <div class="flex items-baseline gap-2 mt-1">
                         <h2 id="stat-borrowed" class="text-3xl font-extrabold text-blue-600">0</h2>
-                        <span class="text-xs font-medium text-slate-500">Transaksi Aktif</span>
+                        <span class="text-xs font-medium text-slate-500">Sesi Aktif</span>
                     </div>
                     <p class="text-xs text-blue-600 mt-1.5 flex items-center gap-1 font-medium">
-                        <i class="fa-solid fa-clock-rotate-left"></i> Dalam penggunaan
+                        <i class="fa-solid fa-clock-rotate-left"></i> Terpantau real-time
                     </p>
                 </div>
                 <div class="w-12 h-12 rounded-2xl bg-blue-50 text-blue-600 flex items-center justify-center text-xl">
@@ -139,33 +141,31 @@
                 </div>
             </div>
 
-            <!-- Card 3 -->
-            <div class="bg-white rounded-2xl p-5 shadow-sm border border-slate-200/80 flex items-center justify-between hover:shadow-md transition">
+            <div class="bg-white rounded-2xl p-5 shadow-xs border border-slate-200/80 flex items-center justify-between hover:shadow-md transition">
                 <div>
-                    <p class="text-xs font-semibold uppercase tracking-wider text-slate-400">Menunggu Persetujuan</p>
+                    <p class="text-xs font-semibold uppercase tracking-wider text-slate-400">Menunggu Verifikasi</p>
                     <div class="flex items-baseline gap-2 mt-1">
-                        <h2 id="stat-pending" class="text-3xl font-extrabold text-amber-600">0</h2>
+                        <h2 id="stat-pending" class="text-3xl font-extrabold text-uinsu-amberDark">0</h2>
                         <span class="text-xs font-medium text-slate-500">Pengajuan</span>
                     </div>
-                    <p class="text-xs text-amber-600 mt-1.5 flex items-center gap-1 font-medium">
-                        <i class="fa-solid fa-hourglass-half"></i> Perlu verifikasi admin
+                    <p class="text-xs text-amber-700 mt-1.5 flex items-center gap-1 font-medium">
+                        <i class="fa-solid fa-hourglass-half"></i> Antrean admin
                     </p>
                 </div>
-                <div class="w-12 h-12 rounded-2xl bg-amber-50 text-amber-600 flex items-center justify-center text-xl">
+                <div class="w-12 h-12 rounded-2xl bg-amber-50 text-uinsu-amberDark flex items-center justify-center text-xl">
                     <i class="fa-solid fa-file-signature"></i>
                 </div>
             </div>
 
-            <!-- Card 4 -->
-            <div class="bg-white rounded-2xl p-5 shadow-sm border border-slate-200/80 flex items-center justify-between hover:shadow-md transition">
+            <div class="bg-white rounded-2xl p-5 shadow-xs border border-slate-200/80 flex items-center justify-between hover:shadow-md transition">
                 <div>
-                    <p class="text-xs font-semibold uppercase tracking-wider text-slate-400">Ruangan & Fasilitas</p>
+                    <p class="text-xs font-semibold uppercase tracking-wider text-slate-400">Ruangan Tersedia</p>
                     <div class="flex items-baseline gap-2 mt-1">
                         <h2 id="stat-room-ready" class="text-3xl font-extrabold text-purple-700">0</h2>
-                        <span id="stat-room-total" class="text-xs font-medium text-slate-500">/ 0 Ruangan</span>
+                        <span id="stat-room-total" class="text-xs font-medium text-slate-500">/ 0 Ruang</span>
                     </div>
-                    <p class="text-xs text-purple-600 mt-1.5 flex items-center gap-1 font-medium">
-                        <i class="fa-solid fa-door-open"></i> Aula & Lab tersedia
+                    <p class="text-xs text-purple-700 mt-1.5 flex items-center gap-1 font-medium">
+                        <i class="fa-solid fa-door-open"></i> Aula & Lab kampus
                     </p>
                 </div>
                 <div class="w-12 h-12 rounded-2xl bg-purple-50 text-purple-600 flex items-center justify-center text-xl">
@@ -174,50 +174,55 @@
             </div>
         </section>
 
-        <!-- Navigation Tabs (Mobile & Desktop Friendly) -->
-        <div class="bg-white p-1.5 rounded-xl shadow-sm border border-slate-200/80 flex flex-wrap gap-1.5">
-            <button onclick="switchTab('all')" id="tab-all" class="tab-btn flex-1 sm:flex-none px-4 py-2.5 rounded-lg text-sm font-semibold transition flex items-center justify-center gap-2 bg-uinsu-primary text-white shadow-sm cursor-pointer">
-                <i class="fa-solid fa-table-columns"></i>
-                <span>Tampilan Lengkap (Dual View)</span>
-            </button>
-            <button onclick="switchTab('form')" id="tab-form" class="tab-btn flex-1 sm:flex-none px-4 py-2.5 rounded-lg text-sm font-semibold transition flex items-center justify-center gap-2 text-slate-600 hover:bg-slate-100 cursor-pointer">
-                <i class="fa-solid fa-pen-to-square"></i>
-                <span>Form Pengajuan</span>
-            </button>
-            <button onclick="switchTab('monitoring')" id="tab-monitoring" class="tab-btn flex-1 sm:flex-none px-4 py-2.5 rounded-lg text-sm font-semibold transition flex items-center justify-center gap-2 text-slate-600 hover:bg-slate-100 cursor-pointer">
-                <i class="fa-solid fa-list-check"></i>
-                <span>Monitoring & Admin</span>
-            </button>
-            <button onclick="switchTab('inventory')" id="tab-inventory" class="tab-btn flex-1 sm:flex-none px-4 py-2.5 rounded-lg text-sm font-semibold transition flex items-center justify-center gap-2 text-slate-600 hover:bg-slate-100 cursor-pointer">
-                <i class="fa-solid fa-boxes-stacked"></i>
-                <span>Status Unit & Ruangan</span>
-            </button>
+        <!-- Navigasi Halaman Publik vs Portal Admin -->
+        <div class="bg-white p-1.5 rounded-2xl shadow-xs border border-slate-200/80 flex flex-wrap items-center justify-between gap-2">
+            <div class="flex flex-wrap gap-1.5 flex-1">
+                <button type="button" onclick="switchView('pengajuan')" id="nav-pengajuan" class="nav-tab flex-1 sm:flex-none px-4 py-2.5 rounded-xl text-sm font-semibold transition flex items-center justify-center gap-2 bg-uinsu-primary text-white shadow-xs cursor-pointer">
+                    <i class="fa-solid fa-pen-to-square"></i>
+                    <span>Form Pengajuan</span>
+                </button>
+                <button type="button" onclick="switchView('ketersediaan')" id="nav-ketersediaan" class="nav-tab flex-1 sm:flex-none px-4 py-2.5 rounded-xl text-sm font-semibold transition flex items-center justify-center gap-2 text-slate-600 hover:bg-slate-100 cursor-pointer">
+                    <i class="fa-solid fa-calendar-check"></i>
+                    <span>Ketersediaan & Jadwal Publik</span>
+                </button>
+                <button type="button" onclick="handleAdminNavClick()" id="nav-admin" class="nav-tab flex-1 sm:flex-none px-4 py-2.5 rounded-xl text-sm font-semibold transition flex items-center justify-center gap-2 text-slate-600 hover:bg-slate-100 cursor-pointer">
+                    <i id="nav-admin-lock-icon" class="fa-solid fa-lock text-uinsu-amberDark"></i>
+                    <span>Monitoring & Admin</span>
+                </button>
+            </div>
+
+            <div id="admin-session-badge" class="hidden items-center gap-2 px-3 py-1.5 rounded-xl bg-emerald-50 border border-emerald-200 text-xs font-semibold text-uinsu-primary">
+                <span class="w-2 h-2 rounded-full bg-emerald-500 animate-pulse"></span>
+                <span>Mode Admin Aktif</span>
+                <button type="button" onclick="lockAdminSession()" class="ml-1 px-2 py-0.5 rounded bg-white hover:bg-red-50 text-red-600 border border-red-200 text-[11px] font-bold transition cursor-pointer">
+                    <i class="fa-solid fa-right-from-bracket mr-1"></i>Kunci
+                </button>
+            </div>
         </div>
 
-        <!-- Main Workspace Grid -->
-        <div class="grid grid-cols-1 lg:grid-cols-12 gap-6 items-start">
-
-            <!-- KOLOM KIRI: Form Pengajuan Peminjaman (5 Kolom di Desktop) -->
-            <section id="section-form" class="lg:col-span-5 bg-white rounded-2xl shadow-sm border border-slate-200/80 overflow-hidden fade-in">
+        <!-- ========================================================= -->
+        <!-- HALAMAN 1: FORM PENGAJUAN PEMINJAMAN (PUBLIK / PEMINJAM)  -->
+        <!-- ========================================================= -->
+        <section id="view-pengajuan" class="fade-in grid grid-cols-1 lg:grid-cols-12 gap-6 items-start">
+            <!-- Form Pengajuan -->
+            <div class="lg:col-span-7 bg-white rounded-2xl shadow-xs border border-slate-200/80 overflow-hidden">
                 <div class="bg-uinsu-primary px-6 py-4 text-white flex items-center justify-between border-b border-uinsu-dark">
-                    <div class="flex items-center gap-2.5">
-                        <i class="fa-solid fa-file-circle-plus text-uinsu-gold text-lg"></i>
+                    <div class="flex items-center gap-3">
+                        <i class="fa-solid fa-file-circle-plus text-uinsu-gold text-xl"></i>
                         <div>
                             <h2 class="font-bold text-base">Form Pengajuan Peminjaman</h2>
-                            <p class="text-xs text-emerald-100">Isi data dengan lengkap untuk verifikasi petugas</p>
+                            <p class="text-xs text-emerald-100">Lengkapi formulir di bawah untuk mengajukan peminjaman fasilitas</p>
                         </div>
                     </div>
                 </div>
 
                 <form id="loan-form" class="p-6 space-y-4">
-                    <!-- Nama Peminjam -->
                     <div>
                         <label for="nama" class="block text-xs font-semibold text-slate-700 uppercase tracking-wide mb-1">Nama Lengkap Peminjam <span class="text-red-500">*</span></label>
                         <input type="text" id="nama" required placeholder="Contoh: Dimaz Fajar Nugraha"
                             class="w-full px-3.5 py-2.5 rounded-xl border border-slate-300 text-sm focus:outline-none focus:ring-2 focus:ring-uinsu-secondary focus:border-transparent transition">
                     </div>
 
-                    <!-- NIM/NIP & No HP/WA -->
                     <div class="grid grid-cols-1 sm:grid-cols-2 gap-3.5">
                         <div>
                             <label for="nim" class="block text-xs font-semibold text-slate-700 uppercase tracking-wide mb-1">NIM / NIP <span class="text-red-500">*</span></label>
@@ -231,7 +236,6 @@
                         </div>
                     </div>
 
-                    <!-- Fakultas / Prodi / Unit -->
                     <div>
                         <label for="fakultas" class="block text-xs font-semibold text-slate-700 uppercase tracking-wide mb-1">Fakultas / Program Studi / Unit <span class="text-red-500">*</span></label>
                         <select id="fakultas" required
@@ -251,185 +255,284 @@
                         </select>
                     </div>
 
-                    <!-- Pilihan Sarana / Prasarana -->
                     <div>
                         <label for="fasilitas" class="block text-xs font-semibold text-slate-700 uppercase tracking-wide mb-1">Pilih Sarana / Prasarana <span class="text-red-500">*</span></label>
-                        <select id="fasilitas" required
+                        <select id="fasilitas" required onchange="updateSelectedFacilitySchedule()"
                             class="w-full px-3.5 py-2.5 rounded-xl border border-slate-300 text-sm bg-white focus:outline-none focus:ring-2 focus:ring-uinsu-secondary focus:border-transparent transition">
-                            <!-- Diisi otomatis via JavaScript -->
                         </select>
                         <p id="facility-hint" class="text-[11px] text-slate-500 mt-1 flex items-center gap-1">
                             <i class="fa-solid fa-circle-info text-uinsu-secondary"></i>
-                            <span>Pilih unit proyektor atau ruangan yang tersedia.</span>
+                            <span>Jam operasional 07:30 – 18:00 WIB dengan batas durasi maksimal 4 jam per sesi.</span>
                         </p>
                     </div>
 
-                    <!-- Tanggal & Jam Mulai - Selesai -->
                     <div class="grid grid-cols-1 sm:grid-cols-3 gap-3">
                         <div>
                             <label for="tanggal" class="block text-xs font-semibold text-slate-700 uppercase tracking-wide mb-1">Tanggal <span class="text-red-500">*</span></label>
-                            <input type="date" id="tanggal" required
+                            <input type="date" id="tanggal" required onchange="updateSelectedFacilitySchedule()"
                                 class="w-full px-3 py-2.5 rounded-xl border border-slate-300 text-sm focus:outline-none focus:ring-2 focus:ring-uinsu-secondary focus:border-transparent transition">
                         </div>
                         <div>
                             <label for="jam_mulai" class="block text-xs font-semibold text-slate-700 uppercase tracking-wide mb-1">Jam Mulai <span class="text-red-500">*</span></label>
-                            <input type="time" id="jam_mulai" value="08:00" required
+                            <input type="time" id="jam_mulai" value="08:00" min="07:30" max="18:00" required onchange="updateDurationPreview()"
                                 class="w-full px-3 py-2.5 rounded-xl border border-slate-300 text-sm focus:outline-none focus:ring-2 focus:ring-uinsu-secondary focus:border-transparent transition">
                         </div>
                         <div>
                             <label for="jam_selesai" class="block text-xs font-semibold text-slate-700 uppercase tracking-wide mb-1">Jam Selesai <span class="text-red-500">*</span></label>
-                            <input type="time" id="jam_selesai" value="11:30" required
+                            <input type="time" id="jam_selesai" value="11:30" min="07:30" max="18:00" required onchange="updateDurationPreview()"
                                 class="w-full px-3 py-2.5 rounded-xl border border-slate-300 text-sm focus:outline-none focus:ring-2 focus:ring-uinsu-secondary focus:border-transparent transition">
                         </div>
                     </div>
 
-                    <!-- Keperluan Peminjaman -->
+                    <!-- Indikator Durasi & Aturan Waktu -->
+                    <div id="duration-indicator" class="px-3.5 py-2.5 rounded-xl bg-emerald-50/80 border border-emerald-200 text-xs text-emerald-900 flex items-center justify-between">
+                        <span id="duration-text"><i class="fa-solid fa-clock mr-1.5 text-uinsu-secondary"></i>Durasi dipilih: <strong>3 jam 30 menit</strong> (Maks. 4 jam)</span>
+                        <span class="font-semibold text-[11px] text-uinsu-primary">07:30–18:00 WIB</span>
+                    </div>
+
                     <div>
                         <label for="keperluan" class="block text-xs font-semibold text-slate-700 uppercase tracking-wide mb-1">Keperluan / Kegiatan <span class="text-red-500">*</span></label>
                         <textarea id="keperluan" rows="2" required placeholder="Contoh: Presentasi Mata Kuliah Sistem Informasi Manajemen Kelas IK-6"
                             class="w-full px-3.5 py-2.5 rounded-xl border border-slate-300 text-sm focus:outline-none focus:ring-2 focus:ring-uinsu-secondary focus:border-transparent transition"></textarea>
                     </div>
 
-                    <!-- Submit Button -->
-                    <div class="pt-2">
+                    <div class="pt-2 flex flex-col sm:flex-row gap-3">
                         <button type="submit"
-                            class="w-full py-3 px-5 rounded-xl bg-gradient-to-r from-uinsu-primary to-uinsu-secondary hover:from-uinsu-dark hover:to-uinsu-primary text-white font-bold text-sm shadow-md hover:shadow-lg transition flex items-center justify-center gap-2 cursor-pointer">
+                            class="flex-1 py-3 px-5 rounded-xl bg-gradient-to-r from-uinsu-primary to-uinsu-secondary hover:from-uinsu-dark hover:to-uinsu-primary text-white font-bold text-sm shadow-md hover:shadow-lg transition flex items-center justify-center gap-2 cursor-pointer">
                             <i class="fa-solid fa-paper-plane"></i>
-                            <span>Ajukan Peminjaman Sekarang</span>
+                            <span>Ajukan Peminjaman</span>
+                        </button>
+                        <button type="button" onclick="switchView('ketersediaan')"
+                            class="py-3 px-4 rounded-xl bg-slate-100 hover:bg-slate-200 text-slate-700 font-semibold text-xs sm:text-sm transition flex items-center justify-center gap-2 cursor-pointer">
+                            <i class="fa-solid fa-calendar-days"></i>
+                            <span>Cek Jadwal</span>
                         </button>
                     </div>
                 </form>
-            </section>
+            </div>
 
-            <!-- KOLOM KANAN: Monitoring Peminjaman & Daftar Ketersediaan Unit (7 Kolom di Desktop) -->
-            <div class="lg:col-span-7 space-y-6">
+            <!-- Panel Samping Publik: Jadwal Terpakai pada Fasilitas & Tanggal Dipilih + Aturan Peminjaman -->
+            <div class="lg:col-span-5 space-y-5">
+                <div class="bg-white rounded-2xl shadow-xs border border-slate-200/80 overflow-hidden">
+                    <div class="px-5 py-4 bg-slate-50 border-b border-slate-200 flex items-center justify-between">
+                        <div>
+                            <h3 class="font-bold text-sm text-slate-800">Jadwal Terpakai Fasilitas</h3>
+                            <p id="selected-facility-subtitle" class="text-xs text-slate-500 mt-0.5">Pilih fasilitas & tanggal pada form</p>
+                        </div>
+                        <span class="px-2.5 py-1 rounded-full text-[11px] font-semibold bg-amber-100 text-amber-900 border border-amber-200">
+                            Anti-Bentrok
+                        </span>
+                    </div>
+                    <div id="facility-slot-list" class="p-5 space-y-2.5 text-xs">
+                        <!-- Diisi via JS -->
+                    </div>
+                </div>
 
-                <!-- Section Tabel Daftar Peminjaman & Monitoring Admin -->
-                <section id="section-monitoring" class="bg-white rounded-2xl shadow-sm border border-slate-200/80 overflow-hidden fade-in">
-                    <div class="px-6 py-4 border-b border-slate-200 flex flex-col sm:flex-row sm:items-center sm:justify-between gap-3 bg-slate-50/70">
+                <div class="bg-white rounded-2xl shadow-xs border border-slate-200/80 p-5 space-y-3">
+                    <h3 class="font-bold text-sm text-slate-800 flex items-center gap-2">
+                        <i class="fa-solid fa-shield-halved text-uinsu-amberDark"></i>
+                        <span>Ketentuan Waktu Peminjaman</span>
+                    </h3>
+                    <ul class="space-y-2 text-xs text-slate-600 leading-relaxed">
+                        <li class="flex items-start gap-2">
+                            <i class="fa-solid fa-check text-uinsu-secondary mt-0.5"></i>
+                            <span>Layanan peminjaman berlaku pada jam operasional kampus <strong>07:30 WIB hingga 18:00 WIB</strong>.</span>
+                        </li>
+                        <li class="flex items-start gap-2">
+                            <i class="fa-solid fa-check text-uinsu-secondary mt-0.5"></i>
+                            <span>Durasi peminjaman maksimal <strong>4 jam (240 menit)</strong> dalam satu kali pengajuan.</span>
+                        </li>
+                        <li class="flex items-start gap-2">
+                            <i class="fa-solid fa-check text-uinsu-secondary mt-0.5"></i>
+                            <span>Pengajuan yang bertabrakan dengan jadwal aktif atau terverifikasi akan ditolak otomatis.</span>
+                        </li>
+                        <li class="flex items-start gap-2">
+                            <i class="fa-solid fa-lock text-uinsu-amberDark mt-0.5"></i>
+                            <span>Persetujuan dan pencatatan pengembalian dilakukan petugas melalui <strong>Portal Admin</strong>.</span>
+                        </li>
+                    </ul>
+                </div>
+            </div>
+        </section>
+
+        <!-- ========================================================= -->
+        <!-- HALAMAN 2: KETERSEDIAAN & JADWAL PUBLIK (TANPA AKSI ADMIN) -->
+        <!-- ========================================================= -->
+        <section id="view-ketersediaan" class="hidden fade-in space-y-6">
+            <!-- Daftar Ketersediaan Unit Infokus & Ruangan -->
+            <div class="bg-white rounded-2xl shadow-xs border border-slate-200/80 overflow-hidden">
+                <div class="px-6 py-4 border-b border-slate-200 flex flex-col sm:flex-row sm:items-center sm:justify-between gap-2 bg-slate-50/70">
+                    <div>
+                        <h2 class="font-bold text-base text-slate-800">Status Ketersediaan Sarana & Prasarana</h2>
+                        <p class="text-xs text-slate-500 mt-0.5">Pantau ketersediaan proyektor (Infokus), laboratorium, dan ruangan sebelum mengajukan</p>
+                    </div>
+                    <button type="button" onclick="switchView('pengajuan')" class="px-3.5 py-2 rounded-xl bg-uinsu-primary hover:bg-uinsu-dark text-white text-xs font-semibold transition self-start sm:self-auto cursor-pointer">
+                        <i class="fa-solid fa-plus mr-1.5"></i>Ajukan Peminjaman
+                    </button>
+                </div>
+                <div id="public-inventory-grid" class="p-5 grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-3 gap-4">
+                    <!-- Diisi via JS -->
+                </div>
+            </div>
+
+            <!-- Jadwal Peminjaman Publik (Read-Only) -->
+            <div class="bg-white rounded-2xl shadow-xs border border-slate-200/80 overflow-hidden">
+                <div class="px-6 py-4 border-b border-slate-200 flex flex-col sm:flex-row sm:items-center sm:justify-between gap-3 bg-slate-50/70">
+                    <div>
+                        <h2 class="font-bold text-base text-slate-800">Jadwal & Status Peminjaman Publik</h2>
+                        <p class="text-xs text-slate-500 mt-0.5">Informasi jadwal terpakai dan hitungan mundur sesi aktif</p>
+                    </div>
+                    <input type="text" id="public-search-input" onkeyup="renderPublicSchedule()" placeholder="Cari fasilitas atau peminjam..."
+                        class="px-3.5 py-2 rounded-xl border border-slate-200 text-xs sm:text-sm bg-white focus:outline-none focus:ring-2 focus:ring-uinsu-secondary w-full sm:w-64">
+                </div>
+                <div class="overflow-x-auto">
+                    <table class="w-full text-left border-collapse">
+                        <thead>
+                            <tr class="bg-slate-50 text-slate-500 text-[11px] uppercase tracking-wider border-b border-slate-200">
+                                <th class="py-3 px-4 font-semibold">Peminjam & Unit</th>
+                                <th class="py-3 px-4 font-semibold">Fasilitas</th>
+                                <th class="py-3 px-4 font-semibold">Jadwal & Sisa Waktu</th>
+                                <th class="py-3 px-4 font-semibold">Status</th>
+                            </tr>
+                        </thead>
+                        <tbody id="public-schedule-body" class="divide-y divide-slate-100 text-sm">
+                            <!-- Diisi via JS -->
+                        </tbody>
+                    </table>
+                </div>
+            </div>
+        </section>
+
+        <!-- ========================================================= -->
+        <!-- HALAMAN 3: MONITORING & ADMIN (TERKUNCI PASSWORD)         -->
+        <!-- ========================================================= -->
+        <section id="view-admin" class="hidden fade-in space-y-6">
+            <!-- Layar Kunci Jika Belum Login Admin -->
+            <div id="admin-locked-panel" class="bg-white rounded-2xl shadow-xs border border-slate-200/80 p-8 sm:p-10 text-center max-w-lg mx-auto my-4">
+                <div class="w-16 h-16 rounded-2xl bg-amber-50 text-uinsu-amberDark border border-amber-200 flex items-center justify-center mx-auto mb-4 text-2xl">
+                    <i class="fa-solid fa-lock"></i>
+                </div>
+                <h2 class="text-lg font-bold text-slate-800">Halaman Khusus Petugas / Admin</h2>
+                <p class="text-xs sm:text-sm text-slate-500 mt-1.5 leading-relaxed">
+                    Persetujuan pengajuan, penolakan, pencatatan pengembalian unit, dan ekspor data hanya dapat diakses setelah memasukkan kata sandi admin.
+                </p>
+                <button type="button" onclick="openAdminLoginModal()" class="mt-5 px-5 py-2.5 rounded-xl bg-uinsu-primary hover:bg-uinsu-dark text-white text-sm font-bold shadow-sm transition cursor-pointer inline-flex items-center gap-2">
+                    <i class="fa-solid fa-key text-uinsu-gold"></i>
+                    <span>Masukkan Password Admin</span>
+                </button>
+            </div>
+
+            <!-- Konten Dashboard Admin Setelah Terbuka -->
+            <div id="admin-unlocked-panel" class="hidden space-y-6">
+                <div class="bg-white rounded-2xl shadow-xs border border-slate-200/80 overflow-hidden">
+                    <div class="px-6 py-4 border-b border-slate-200 flex flex-col lg:flex-row lg:items-center lg:justify-between gap-3 bg-slate-50/80">
                         <div>
                             <div class="flex items-center gap-2">
-                                <h2 class="font-bold text-base text-slate-800">Daftar Pengajuan & Monitoring Peminjaman</h2>
-                                <span class="px-2 py-0.5 text-[10px] font-bold bg-uinsu-goldLight text-amber-900 border border-amber-300 rounded-full">Panel Admin & Publik</span>
+                                <h2 class="font-bold text-base text-slate-800">Panel Verifikasi & Monitoring Admin</h2>
+                                <span class="px-2 py-0.5 text-[10px] font-bold bg-uinsu-goldLight text-amber-900 border border-amber-300 rounded-full">Terautentikasi</span>
                             </div>
-                            <p class="text-xs text-slate-500 mt-0.5">Kelola persetujuan, pantau jadwal, dan catat pengembalian fasilitas secara real-time</p>
+                            <p class="text-xs text-slate-500 mt-0.5">Setujui permohonan, tolak pengajuan, atau tandai pengembalian sarana & prasarana</p>
+                        </div>
+
+                        <div class="flex flex-wrap items-center gap-2">
+                            <button type="button" onclick="exportLoansCSV()" class="px-3.5 py-2 rounded-xl bg-emerald-50 hover:bg-emerald-100 text-uinsu-primary border border-emerald-200 text-xs font-semibold transition cursor-pointer inline-flex items-center gap-1.5">
+                                <i class="fa-solid fa-file-csv"></i>
+                                <span>Unduh CSV</span>
+                            </button>
+                            <button type="button" onclick="lockAdminSession()" class="px-3.5 py-2 rounded-xl bg-slate-100 hover:bg-red-50 text-slate-700 hover:text-red-700 border border-slate-200 text-xs font-semibold transition cursor-pointer inline-flex items-center gap-1.5">
+                                <i class="fa-solid fa-lock"></i>
+                                <span>Kunci Portal Admin</span>
+                            </button>
                         </div>
                     </div>
 
-                    <!-- Filter & Search Bar -->
+                    <!-- Filter & Search Admin -->
                     <div class="p-4 bg-white border-b border-slate-100 flex flex-col sm:flex-row gap-3">
                         <div class="relative flex-1">
                             <i class="fa-solid fa-magnifying-glass absolute left-3.5 top-1/2 -translate-y-1/2 text-slate-400 text-sm"></i>
-                            <input type="text" id="search-input" onkeyup="renderLoans()" placeholder="Cari nama peminjam, NIM, atau nama alat..."
+                            <input type="text" id="admin-search-input" onkeyup="renderAdminLoans()" placeholder="Cari nama peminjam, NIM, prodi, atau nama fasilitas..."
                                 class="w-full pl-9 pr-4 py-2 rounded-xl border border-slate-200 text-sm focus:outline-none focus:ring-2 focus:ring-uinsu-secondary">
                         </div>
-                        <select id="status-filter" onchange="renderLoans()"
+                        <select id="admin-status-filter" onchange="renderAdminLoans()"
                             class="px-3.5 py-2 rounded-xl border border-slate-200 text-sm bg-white font-medium text-slate-700 focus:outline-none focus:ring-2 focus:ring-uinsu-secondary">
                             <option value="ALL">Semua Status</option>
                             <option value="Menunggu">Menunggu Persetujuan</option>
                             <option value="Dipinjam">Disetujui / Dipinjam</option>
                             <option value="Dikembalikan">Sudah Dikembalikan</option>
+                            <option value="Ditolak">Ditolak</option>
                         </select>
                     </div>
 
-                    <!-- Responsive Table -->
+                    <!-- Tabel Admin -->
                     <div class="overflow-x-auto">
                         <table class="w-full text-left border-collapse">
                             <thead>
                                 <tr class="bg-slate-50 text-slate-500 text-[11px] uppercase tracking-wider border-b border-slate-200">
                                     <th class="py-3 px-4 font-semibold">Peminjam</th>
                                     <th class="py-3 px-4 font-semibold">Sarana / Prasarana</th>
-                                    <th class="py-3 px-4 font-semibold">Jadwal</th>
+                                    <th class="py-3 px-4 font-semibold">Jadwal & Durasi</th>
                                     <th class="py-3 px-4 font-semibold">Status</th>
                                     <th class="py-3 px-4 font-semibold text-right">Aksi Admin</th>
                                 </tr>
                             </thead>
-                            <tbody id="loan-table-body" class="divide-y divide-slate-100 text-sm">
-                                <!-- Diisi via JavaScript -->
+                            <tbody id="admin-table-body" class="divide-y divide-slate-100 text-sm">
+                                <!-- Diisi via JS -->
                             </tbody>
                         </table>
                     </div>
 
-                    <!-- Empty State -->
-                    <div id="empty-state" class="hidden py-10 px-4 text-center">
+                    <div id="admin-empty-state" class="hidden py-10 px-4 text-center">
                         <div class="w-12 h-12 rounded-full bg-slate-100 text-slate-400 flex items-center justify-center mx-auto mb-3 text-xl">
                             <i class="fa-solid fa-folder-open"></i>
                         </div>
-                        <p class="text-sm font-semibold text-slate-700">Tidak ada data peminjaman ditemukan</p>
-                        <p class="text-xs text-slate-500 mt-1">Ubah kata kunci pencarian atau ajukan peminjaman baru melalui formulir.</p>
+                        <p class="text-sm font-semibold text-slate-700">Tidak ada data transaksi sesuai filter</p>
                     </div>
-                </section>
-
-                <!-- Section Daftar Ketersediaan Unit Infokus & Fasilitas -->
-                <section id="section-inventory" class="bg-white rounded-2xl shadow-sm border border-slate-200/80 overflow-hidden fade-in">
-                    <div class="px-6 py-4 border-b border-slate-200 flex items-center justify-between bg-slate-50/70">
-                        <div>
-                            <h2 class="font-bold text-base text-slate-800">Status Ketersediaan Unit Infokus & Ruangan</h2>
-                            <p class="text-xs text-slate-500 mt-0.5">Pembaruan status otomatis berdasarkan transaksi peminjaman aktif</p>
-                        </div>
-                        <span class="text-xs font-semibold text-uinsu-primary bg-emerald-50 px-3 py-1 rounded-full border border-emerald-200">
-                            <i class="fa-solid fa-signal mr-1"></i> Live Status
-                        </span>
-                    </div>
-
-                    <div id="inventory-grid" class="p-5 grid grid-cols-1 sm:grid-cols-2 gap-3.5">
-                        <!-- Diisi via JavaScript -->
-                    </div>
-                </section>
-
+                </div>
             </div>
-        </div>
+        </section>
     </main>
 
     <!-- Footer -->
     <footer class="bg-white border-t border-slate-200 mt-10 py-5">
         <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 flex flex-col sm:flex-row items-center justify-between gap-2 text-xs text-slate-500">
             <p>© 2026 <strong>Kelompok 4 - Ilmu Komputer (IK-6)</strong> • Fakultas Sains dan Teknologi UIN Sumatera Utara Medan</p>
-            <p>Prototipe Usulan Desain SIM Peminjaman Sarana & Prasarana</p>
+            <p>Sistem Informasi Manajemen Peminjaman Sarana & Prasarana</p>
         </div>
     </footer>
 
-    <!-- Modal QR Code Generator (Untuk Disisipkan ke Laporan Word) -->
+    <!-- ========================================================= -->
+    <!-- MODAL 1: QR CODE ("PEMINJAMAN SIM")                       -->
+    <!-- ========================================================= -->
     <div id="qr-modal" class="fixed inset-0 z-50 hidden bg-slate-900/60 backdrop-blur-xs flex items-center justify-center p-4">
         <div class="bg-white rounded-2xl max-w-md w-full shadow-2xl border border-slate-200 overflow-hidden fade-in">
-            <div class="bg-uinsu-primary px-6 py-4 text-white flex items-center justify-between">
-                <div class="flex items-center gap-2">
+            <div class="bg-uinsu-primary px-6 py-4 text-white flex items-center justify-between border-b-2 border-uinsu-gold">
+                <div class="flex items-center gap-2.5">
                     <i class="fa-solid fa-qrcode text-uinsu-gold text-lg"></i>
-                    <h3 class="font-bold text-base">QR Code Akses Dashboard SIM</h3>
+                    <h3 class="font-bold text-base tracking-wide">PEMINJAMAN SIM</h3>
                 </div>
-                <button onclick="closeQRModal()" class="text-white/80 hover:text-white text-lg cursor-pointer">
+                <button type="button" onclick="closeQRModal()" class="text-white/80 hover:text-white text-lg cursor-pointer">
                     <i class="fa-solid fa-xmark"></i>
                 </button>
             </div>
-            <div class="p-6 text-center space-y-4">
-                <p class="text-xs text-slate-600 leading-relaxed">
-                    Masukkan tautan (URL) hasil hosting web dashboard ini (misal dari Netlify Drop / GitHub Pages), lalu unduh gambar QR Code untuk disisipkan pada <strong>Bab III (Subbab 3.5 Rancangan Interface)</strong> laporan Word.
-                </p>
 
+            <div class="p-6 text-center space-y-4">
                 <div class="text-left">
-                    <label class="block text-xs font-semibold text-slate-700 mb-1">Tautan Web Dashboard (URL):</label>
-                    <div class="flex gap-2">
-                        <input type="url" id="qr-url-input" value="https://sim-sarpras-uinsu.netlify.app" oninput="generateQRCode()"
-                            class="flex-1 px-3 py-2 rounded-xl border border-slate-300 text-xs focus:outline-none focus:ring-2 focus:ring-uinsu-secondary">
-                    </div>
+                    <label for="qr-url-input" class="block text-xs font-semibold text-slate-700 mb-1">Tautan (URL) Dashboard:</label>
+                    <input type="url" id="qr-url-input" value="https://harahaphilman870-jpg.github.io/Web-Peminjaman/" oninput="generateQRCode()"
+                        class="w-full px-3.5 py-2.5 rounded-xl border border-slate-300 text-xs focus:outline-none focus:ring-2 focus:ring-uinsu-secondary">
                 </div>
 
                 <!-- Tempat QR Code dirender -->
-                <div class="flex justify-center py-3">
-                    <div id="qrcode-box" class="p-4 bg-white border-2 border-uinsu-primary rounded-2xl shadow-sm inline-block"></div>
-                </div>
-
-                <div class="bg-amber-50 border border-amber-200 rounded-xl p-3 text-left text-[11px] text-amber-900">
-                    <strong>Tips Laporan:</strong> Beri keterangan di bawah gambar QR Code pada Word: <br>
-                    <em>"Gambar 3.4 QR Code Akses Prototipe Dashboard SIM Peminjaman Sarana dan Prasarana UIN Sumatera Utara"</em>
+                <div class="flex justify-center py-2">
+                    <div id="qrcode-box" class="p-4 bg-white border-2 border-uinsu-primary rounded-2xl shadow-xs inline-flex items-center justify-center min-h-[212px] min-w-[212px]"></div>
                 </div>
 
                 <div class="flex gap-2 pt-1">
-                    <button onclick="downloadQRImage()" class="flex-1 py-2.5 px-4 rounded-xl bg-uinsu-primary hover:bg-uinsu-dark text-white font-semibold text-xs transition flex items-center justify-center gap-2 cursor-pointer">
+                    <button type="button" onclick="downloadQRImage()" class="flex-1 py-2.5 px-4 rounded-xl bg-uinsu-primary hover:bg-uinsu-dark text-white font-semibold text-xs transition flex items-center justify-center gap-2 cursor-pointer">
                         <i class="fa-solid fa-download"></i>
                         <span>Unduh Gambar QR (.PNG)</span>
                     </button>
-                    <button onclick="closeQRModal()" class="py-2.5 px-4 rounded-xl bg-slate-100 hover:bg-slate-200 text-slate-700 font-semibold text-xs transition cursor-pointer">
+                    <button type="button" onclick="closeQRModal()" class="py-2.5 px-4 rounded-xl bg-slate-100 hover:bg-slate-200 text-slate-700 font-semibold text-xs transition cursor-pointer">
                         Tutup
                     </button>
                 </div>
@@ -437,10 +540,63 @@
         </div>
     </div>
 
+    <!-- ========================================================= -->
+    <!-- MODAL 2: LOGIN PASSWORD ADMIN                             -->
+    <!-- ========================================================= -->
+    <div id="admin-login-modal" class="fixed inset-0 z-50 hidden bg-slate-900/60 backdrop-blur-xs flex items-center justify-center p-4">
+        <div class="bg-white rounded-2xl max-w-sm w-full shadow-2xl border border-slate-200 overflow-hidden fade-in">
+            <div class="bg-uinsu-dark px-6 py-4 text-white flex items-center justify-between border-b-2 border-uinsu-gold">
+                <div class="flex items-center gap-2.5">
+                    <i class="fa-solid fa-shield-keyhole text-uinsu-gold text-lg"></i>
+                    <h3 class="font-bold text-base">Masuk Portal Admin</h3>
+                </div>
+                <button type="button" onclick="closeAdminLoginModal()" class="text-white/80 hover:text-white text-lg cursor-pointer">
+                    <i class="fa-solid fa-xmark"></i>
+                </button>
+            </div>
+
+            <form id="admin-login-form" class="p-6 space-y-4">
+                <div>
+                    <label for="admin-password-input" class="block text-xs font-semibold text-slate-700 uppercase tracking-wide mb-1">Password Petugas / Admin</label>
+                    <div class="relative">
+                        <input type="password" id="admin-password-input" required placeholder="Masukkan password admin"
+                            class="w-full pl-3.5 pr-10 py-2.5 rounded-xl border border-slate-300 text-sm focus:outline-none focus:ring-2 focus:ring-uinsu-secondary">
+                        <button type="button" onclick="togglePasswordVisibility()" title="Tampilkan / Sembunyikan Password"
+                            class="absolute right-3 top-1/2 -translate-y-1/2 text-slate-400 hover:text-slate-600 cursor-pointer">
+                            <i id="toggle-pw-icon" class="fa-solid fa-eye"></i>
+                        </button>
+                    </div>
+                    <p id="admin-login-error" class="hidden text-xs text-red-600 font-medium mt-1.5 flex items-center gap-1">
+                        <i class="fa-solid fa-circle-exclamation"></i>
+                        <span>Password salah! Coba gunakan password demo: <strong>admin123</strong></span>
+                    </p>
+                </div>
+
+                <div class="px-3 py-2 rounded-xl bg-amber-50 border border-amber-200 text-[11px] text-amber-900">
+                    Password demo: <strong class="font-mono">admin123</strong>
+                </div>
+
+                <div class="flex gap-2 pt-1">
+                    <button type="submit" class="flex-1 py-2.5 px-4 rounded-xl bg-uinsu-primary hover:bg-uinsu-dark text-white font-bold text-xs sm:text-sm transition cursor-pointer">
+                        Buka Panel Admin
+                    </button>
+                    <button type="button" onclick="closeAdminLoginModal()" class="py-2.5 px-3.5 rounded-xl bg-slate-100 hover:bg-slate-200 text-slate-700 font-semibold text-xs sm:text-sm transition cursor-pointer">
+                        Batal
+                    </button>
+                </div>
+            </form>
+        </div>
+    </div>
+
     <script>
         // ==========================================
-        // 1. DATA MASTER SARANA & PRASARANA UINSU
+        // 1. KONFIGURASI & DATA MASTER UINSU
         // ==========================================
+        const ADMIN_PASSWORD = 'admin123';
+        const OPS_START_MIN = 7 * 60 + 30;  // 07:30 WIB (450 menit)
+        const OPS_END_MIN = 18 * 60;        // 18:00 WIB (1080 menit)
+        const MAX_DURATION_MIN = 4 * 60;    // Maksimal 4 jam (240 menit)
+
         const MASTER_FACILITIES = [
             { id: 'PRJ-01', name: 'Proyektor Epson EB-X500 #1', category: 'Proyektor', location: 'Biro AUPK / Perlengkapan' },
             { id: 'PRJ-02', name: 'Proyektor Epson EB-X500 #2', category: 'Proyektor', location: 'Biro AUPK / Perlengkapan' },
@@ -453,7 +609,6 @@
             { id: 'RNG-04', name: 'Aula Biro Rektorat Kampus II', category: 'Ruangan', location: 'Jl. Williem Iskandar Pasar V' }
         ];
 
-        // Data Awal Realistis untuk Demo Presentasi
         const getInitialLoans = () => {
             const today = new Date().toISOString().split('T')[0];
             return [
@@ -467,7 +622,7 @@
                     facilityName: 'Proyektor Epson EB-X500 #1',
                     tanggal: today,
                     jam_mulai: '08:00',
-                    jam_selesai: '10:30',
+                    jam_selesai: '11:30',
                     keperluan: 'Presentasi Kelompok 4 Mata Kuliah SIM Kelas IK-6',
                     status: 'Dipinjam'
                 },
@@ -480,8 +635,8 @@
                     facilityId: 'RNG-02',
                     facilityName: 'Laboratorium Komputer 1 (FST)',
                     tanggal: today,
-                    jam_mulai: '10:00',
-                    jam_selesai: '12:00',
+                    jam_mulai: '13:00',
+                    jam_selesai: '16:00',
                     keperluan: 'Praktikum Basis Data & Perancangan Sistem',
                     status: 'Dipinjam'
                 },
@@ -494,8 +649,8 @@
                     facilityId: 'PRJ-03',
                     facilityName: 'Proyektor BenQ MS550 #3',
                     tanggal: today,
-                    jam_mulai: '13:30',
-                    jam_selesai: '16:00',
+                    jam_mulai: '14:00',
+                    jam_selesai: '16:30',
                     keperluan: 'Diskusi & Bedah Proposal Penelitian Mahasiswa',
                     status: 'Menunggu'
                 },
@@ -516,11 +671,13 @@
             ];
         };
 
-        const STORAGE_KEY = 'uinsu_sim_sarpras_loans_v1';
+        const STORAGE_KEY = 'uinsu_sim_sarpras_loans_v2';
         let loans = [];
+        let isAdminAuthenticated = false;
+        let currentView = 'pengajuan';
 
         // ==========================================
-        // 2. INISIALISASI & LOCALSTORAGE
+        // 2. PENYIMPANAN LOKAL & RESET DEMO
         // ==========================================
         function loadData() {
             try {
@@ -532,7 +689,6 @@
                     saveData();
                 }
             } catch (e) {
-                console.error("Gagal membaca localStorage:", e);
                 loans = getInitialLoans();
             }
         }
@@ -541,7 +697,7 @@
             try {
                 localStorage.setItem(STORAGE_KEY, JSON.stringify(loans));
             } catch (e) {
-                console.error("Gagal menyimpan ke localStorage:", e);
+                console.error('Gagal menyimpan data:', e);
             }
         }
 
@@ -549,11 +705,245 @@
             loans = getInitialLoans();
             saveData();
             refreshUI();
-            showToast('Data demo berhasil di-reset ke kondisi awal!', 'info');
+            showToast('Data demo berhasil di-reset ke kondisi awal.', 'info');
         }
 
         // ==========================================
-        // 3. LOGIKA STATUS KETERSEDIAAN & RENDER UI
+        // 3. ATURAN WAKTU & DETEKSI BENTROK JADWAL
+        // ==========================================
+        function timeToMinutes(timeStr) {
+            if (!timeStr || !timeStr.includes(':')) return NaN;
+            const [h, m] = timeStr.split(':').map(Number);
+            if (Number.isNaN(h) || Number.isNaN(m)) return NaN;
+            return h * 60 + m;
+        }
+
+        function validateBookingTime(tanggal, jamMulai, jamSelesai, facilityId) {
+            if (!tanggal) {
+                return { valid: false, message: 'Tanggal peminjaman wajib diisi.' };
+            }
+            const startMin = timeToMinutes(jamMulai);
+            const endMin = timeToMinutes(jamSelesai);
+
+            if (Number.isNaN(startMin) || Number.isNaN(endMin)) {
+                return { valid: false, message: 'Format jam mulai dan jam selesai tidak valid.' };
+            }
+            if (startMin < OPS_START_MIN || endMin > OPS_END_MIN) {
+                return { valid: false, message: 'Waktu peminjaman harus berada dalam jam operasional (07:30 – 18:00 WIB).' };
+            }
+            if (endMin <= startMin) {
+                return { valid: false, message: 'Jam selesai harus lebih akhir dari jam mulai.' };
+            }
+            const duration = endMin - startMin;
+            if (duration > MAX_DURATION_MIN) {
+                return { valid: false, message: 'Durasi peminjaman maksimal 4 jam per sesi.' };
+            }
+
+            // Cek bentrok waktu pada fasilitas & tanggal yang sama (status Menunggu / Dipinjam)
+            const conflict = loans.find(item => {
+                if (item.facilityId !== facilityId || item.tanggal !== tanggal) return false;
+                if (item.status !== 'Menunggu' && item.status !== 'Dipinjam') return false;
+                const existingStart = timeToMinutes(item.jam_mulai);
+                const existingEnd = timeToMinutes(item.jam_selesai);
+                return startMin < existingEnd && endMin > existingStart;
+            });
+
+            if (conflict) {
+                return {
+                    valid: false,
+                    message: `Jadwal bentrok dengan peminjaman ${conflict.nama} (${conflict.jam_mulai}–${conflict.jam_selesai} WIB, status: ${conflict.status}).`
+                };
+            }
+
+            return { valid: true, duration };
+        }
+
+        function updateDurationPreview() {
+            const startMin = timeToMinutes(document.getElementById('jam_mulai').value);
+            const endMin = timeToMinutes(document.getElementById('jam_selesai').value);
+            const box = document.getElementById('duration-indicator');
+            const textEl = document.getElementById('duration-text');
+
+            if (Number.isNaN(startMin) || Number.isNaN(endMin)) return;
+
+            const diff = endMin - startMin;
+            if (startMin < OPS_START_MIN || endMin > OPS_END_MIN) {
+                box.className = 'px-3.5 py-2.5 rounded-xl bg-red-50 border border-red-200 text-xs text-red-800 flex items-center justify-between';
+                textEl.innerHTML = '<i class="fa-solid fa-triangle-exclamation mr-1.5 text-red-600"></i>Di luar jam operasional (07:30 – 18:00 WIB)';
+                return;
+            }
+            if (diff <= 0) {
+                box.className = 'px-3.5 py-2.5 rounded-xl bg-red-50 border border-red-200 text-xs text-red-800 flex items-center justify-between';
+                textEl.innerHTML = '<i class="fa-solid fa-triangle-exclamation mr-1.5 text-red-600"></i>Jam selesai harus lebih besar dari jam mulai';
+                return;
+            }
+            if (diff > MAX_DURATION_MIN) {
+                box.className = 'px-3.5 py-2.5 rounded-xl bg-red-50 border border-red-200 text-xs text-red-800 flex items-center justify-between';
+                textEl.innerHTML = `<i class="fa-solid fa-ban mr-1.5 text-red-600"></i>Durasi ${formatMinutesDuration(diff)} melebihi batas maksimal 4 jam!`;
+                return;
+            }
+
+            box.className = 'px-3.5 py-2.5 rounded-xl bg-emerald-50/80 border border-emerald-200 text-xs text-emerald-900 flex items-center justify-between';
+            textEl.innerHTML = `<i class="fa-solid fa-clock mr-1.5 text-uinsu-secondary"></i>Durasi dipilih: <strong>${formatMinutesDuration(diff)}</strong> (Maks. 4 jam)`;
+        }
+
+        function formatMinutesDuration(mins) {
+            const h = Math.floor(mins / 60);
+            const m = mins % 60;
+            if (h > 0 && m > 0) return `${h} jam ${m} menit`;
+            if (h > 0) return `${h} jam`;
+            return `${m} menit`;
+        }
+
+        // Hitung sisa waktu / status terlambat untuk sesi yang sedang Dipinjam
+        function getTimeStatusBadge(loan) {
+            if (loan.status !== 'Dipinjam') return '';
+
+            const now = new Date();
+            const todayStr = now.toISOString().split('T')[0];
+            const endParts = (loan.jam_selesai || '18:00').split(':').map(Number);
+
+            const targetEnd = new Date(`${loan.tanggal}T${String(endParts[0] || 18).padStart(2, '0')}:${String(endParts[1] || 0).padStart(2, '0')}:00`);
+            const diffMs = targetEnd.getTime() - now.getTime();
+            const diffMins = Math.round(diffMs / 60000);
+
+            if (loan.tanggal < todayStr || diffMins < 0) {
+                const lateMins = Math.abs(diffMins);
+                return `<span class="mt-1 inline-flex items-center gap-1 px-2 py-0.5 rounded text-[10px] font-bold bg-red-100 text-red-700 border border-red-200"><i class="fa-solid fa-bell"></i> TERLAMBAT (${formatMinutesDuration(Math.max(lateMins, 1))})</span>`;
+            }
+
+            if (loan.tanggal === todayStr) {
+                return `<span class="mt-1 inline-flex items-center gap-1 px-2 py-0.5 rounded text-[10px] font-semibold bg-blue-50 text-blue-700 border border-blue-200"><i class="fa-solid fa-hourglass-half"></i> Sisa ${formatMinutesDuration(diffMins)}</span>`;
+            }
+
+            return `<span class="mt-1 inline-flex items-center gap-1 px-2 py-0.5 rounded text-[10px] font-semibold bg-slate-100 text-slate-600"><i class="fa-regular fa-calendar"></i> Terjadwal ${formatDateIndo(loan.tanggal)}</span>`;
+        }
+
+        // ==========================================
+        // 4. NAVIGASI & AUTENTIKASI PORTAL ADMIN
+        // ==========================================
+        function switchView(viewName) {
+            currentView = viewName;
+            const viewPengajuan = document.getElementById('view-pengajuan');
+            const viewKetersediaan = document.getElementById('view-ketersediaan');
+            const viewAdmin = document.getElementById('view-admin');
+
+            viewPengajuan.classList.add('hidden');
+            viewKetersediaan.classList.add('hidden');
+            viewAdmin.classList.add('hidden');
+
+            document.querySelectorAll('.nav-tab').forEach(btn => {
+                btn.classList.remove('bg-uinsu-primary', 'text-white', 'shadow-xs');
+                btn.classList.add('text-slate-600', 'hover:bg-slate-100');
+            });
+
+            if (viewName === 'pengajuan') {
+                viewPengajuan.classList.remove('hidden');
+                document.getElementById('nav-pengajuan').classList.add('bg-uinsu-primary', 'text-white', 'shadow-xs');
+                document.getElementById('nav-pengajuan').classList.remove('text-slate-600', 'hover:bg-slate-100');
+                updateSelectedFacilitySchedule();
+            } else if (viewName === 'ketersediaan') {
+                viewKetersediaan.classList.remove('hidden');
+                document.getElementById('nav-ketersediaan').classList.add('bg-uinsu-primary', 'text-white', 'shadow-xs');
+                document.getElementById('nav-ketersediaan').classList.remove('text-slate-600', 'hover:bg-slate-100');
+                renderPublicInventory();
+                renderPublicSchedule();
+            } else if (viewName === 'admin') {
+                viewAdmin.classList.remove('hidden');
+                document.getElementById('nav-admin').classList.add('bg-uinsu-primary', 'text-white', 'shadow-xs');
+                document.getElementById('nav-admin').classList.remove('text-slate-600', 'hover:bg-slate-100');
+                syncAdminPanelVisibility();
+                if (isAdminAuthenticated) {
+                    renderAdminLoans();
+                }
+            }
+        }
+
+        function handleAdminNavClick() {
+            if (isAdminAuthenticated) {
+                switchView('admin');
+            } else {
+                openAdminLoginModal();
+            }
+        }
+
+        function openAdminLoginModal() {
+            document.getElementById('admin-password-input').value = '';
+            document.getElementById('admin-login-error').classList.add('hidden');
+            document.getElementById('admin-login-modal').classList.remove('hidden');
+            setTimeout(() => document.getElementById('admin-password-input').focus(), 80);
+        }
+
+        function closeAdminLoginModal() {
+            document.getElementById('admin-login-modal').classList.add('hidden');
+        }
+
+        function togglePasswordVisibility() {
+            const input = document.getElementById('admin-password-input');
+            const icon = document.getElementById('toggle-pw-icon');
+            if (input.type === 'password') {
+                input.type = 'text';
+                icon.classList.remove('fa-eye');
+                icon.classList.add('fa-eye-slash');
+            } else {
+                input.type = 'password';
+                icon.classList.remove('fa-eye-slash');
+                icon.classList.add('fa-eye');
+            }
+        }
+
+        document.getElementById('admin-login-form').addEventListener('submit', function(e) {
+            e.preventDefault();
+            const pw = document.getElementById('admin-password-input').value;
+            if (pw === ADMIN_PASSWORD) {
+                isAdminAuthenticated = true;
+                closeAdminLoginModal();
+                syncAdminPanelVisibility();
+                switchView('admin');
+                showToast('Berhasil masuk ke Portal Admin.', 'success');
+            } else {
+                document.getElementById('admin-login-error').classList.remove('hidden');
+            }
+        });
+
+        function lockAdminSession() {
+            isAdminAuthenticated = false;
+            syncAdminPanelVisibility();
+            if (currentView === 'admin') {
+                switchView('pengajuan');
+            }
+            showToast('Portal Admin telah dikunci.', 'info');
+        }
+
+        function syncAdminPanelVisibility() {
+            const lockedPanel = document.getElementById('admin-locked-panel');
+            const unlockedPanel = document.getElementById('admin-unlocked-panel');
+            const sessionBadge = document.getElementById('admin-session-badge');
+            const headerIcon = document.getElementById('header-admin-icon');
+            const headerLabel = document.getElementById('header-admin-label');
+            const navLockIcon = document.getElementById('nav-admin-lock-icon');
+
+            if (isAdminAuthenticated) {
+                lockedPanel.classList.add('hidden');
+                unlockedPanel.classList.remove('hidden');
+                sessionBadge.classList.remove('hidden');
+                sessionBadge.classList.add('flex');
+                headerIcon.className = 'fa-solid fa-unlock';
+                headerLabel.textContent = 'Dashboard Admin';
+                navLockIcon.className = 'fa-solid fa-unlock text-emerald-300';
+            } else {
+                lockedPanel.classList.remove('hidden');
+                unlockedPanel.classList.add('hidden');
+                sessionBadge.classList.add('hidden');
+                sessionBadge.classList.remove('flex');
+                headerIcon.className = 'fa-solid fa-lock';
+                headerLabel.textContent = 'Portal Admin';
+                navLockIcon.className = 'fa-solid fa-lock text-uinsu-amberDark';
+            }
+        }
+
+        // ==========================================
+        // 5. RENDER STATISTIK, FORM & TABEL
         // ==========================================
         function isFacilityInUse(facilityId) {
             return loans.some(l => l.facilityId === facilityId && l.status === 'Dipinjam');
@@ -569,24 +959,21 @@
 
             const readyProjectors = projectors.filter(p => !isFacilityInUse(p.id)).length;
             const readyRooms = rooms.filter(r => !isFacilityInUse(r.id)).length;
-
             const activeBorrowed = loans.filter(l => l.status === 'Dipinjam').length;
             const pendingLoans = loans.filter(l => l.status === 'Menunggu').length;
 
             document.getElementById('stat-proj-ready').textContent = readyProjectors;
             document.getElementById('stat-proj-total').textContent = `/ ${projectors.length} Unit`;
-
             document.getElementById('stat-borrowed').textContent = activeBorrowed;
             document.getElementById('stat-pending').textContent = pendingLoans;
-
             document.getElementById('stat-room-ready').textContent = readyRooms;
-            document.getElementById('stat-room-total').textContent = `/ ${rooms.length} Ruangan`;
+            document.getElementById('stat-room-total').textContent = `/ ${rooms.length} Ruang`;
         }
 
         function populateFacilityDropdown() {
             const select = document.getElementById('fasilitas');
-            const currentVal = select.value;
-            select.innerHTML = '<option value="">-- Pilih Proyektor / Ruangan --</option>';
+            const prevVal = select.value;
+            select.innerHTML = '';
 
             const projGroup = document.createElement('optgroup');
             projGroup.label = 'Proyektor / Infocus';
@@ -608,14 +995,136 @@
 
             select.appendChild(projGroup);
             select.appendChild(roomGroup);
-            if (currentVal) select.value = currentVal;
+
+            if (prevVal && MASTER_FACILITIES.some(f => f.id === prevVal)) {
+                select.value = prevVal;
+            } else {
+                select.value = 'PRJ-01';
+            }
         }
 
-        function renderLoans() {
-            const tbody = document.getElementById('loan-table-body');
-            const emptyState = document.getElementById('empty-state');
-            const search = document.getElementById('search-input').value.toLowerCase();
-            const statusFilter = document.getElementById('status-filter').value;
+        function updateSelectedFacilitySchedule() {
+            const facId = document.getElementById('fasilitas').value;
+            const tanggal = document.getElementById('tanggal').value;
+            const fac = MASTER_FACILITIES.find(f => f.id === facId);
+            const subtitle = document.getElementById('selected-facility-subtitle');
+            const container = document.getElementById('facility-slot-list');
+
+            if (!fac) return;
+            subtitle.textContent = `${fac.name} • ${tanggal ? formatDateIndo(tanggal) : 'Semua tanggal'}`;
+
+            const matching = loans.filter(l =>
+                l.facilityId === facId &&
+                (!tanggal || l.tanggal === tanggal) &&
+                (l.status === 'Menunggu' || l.status === 'Dipinjam')
+            );
+
+            if (matching.length === 0) {
+                container.innerHTML = `
+                    <div class="p-3.5 rounded-xl bg-emerald-50/70 border border-emerald-200 text-emerald-900 flex items-center gap-2.5">
+                        <i class="fa-solid fa-circle-check text-uinsu-secondary text-base"></i>
+                        <span>Belum ada jadwal aktif/menunggu pada tanggal ini. Seluruh jam operasional (07:30–18:00) terbuka.</span>
+                    </div>
+                `;
+                return;
+            }
+
+            container.innerHTML = matching.map(item => `
+                <div class="p-3 rounded-xl border border-amber-200 bg-amber-50/60 flex items-center justify-between gap-2">
+                    <div>
+                        <div class="font-bold text-slate-800">${item.jam_mulai} – ${item.jam_selesai} WIB</div>
+                        <div class="text-[11px] text-slate-600">${escapeHtml(item.nama)} (${escapeHtml(item.fakultas)})</div>
+                    </div>
+                    <span class="px-2 py-0.5 rounded-full text-[10px] font-bold ${
+                        item.status === 'Dipinjam' ? 'bg-blue-100 text-blue-800' : 'bg-amber-200/80 text-amber-950'
+                    }">${item.status}</span>
+                </div>
+            `).join('');
+        }
+
+        function renderPublicInventory() {
+            const grid = document.getElementById('public-inventory-grid');
+            grid.innerHTML = MASTER_FACILITIES.map(fac => {
+                const activeLoan = getActiveBorrower(fac.id);
+                const isProj = fac.category === 'Proyektor';
+                return `
+                    <div class="p-4 rounded-xl border transition flex items-start justify-between gap-3 ${
+                        activeLoan ? 'bg-blue-50/40 border-blue-200' : 'bg-white border-slate-200 hover:border-uinsu-secondary/50'
+                    }">
+                        <div class="flex items-start gap-3">
+                            <div class="w-10 h-10 rounded-xl flex items-center justify-center shrink-0 ${
+                                isProj ? 'bg-emerald-50 text-uinsu-primary' : 'bg-purple-50 text-purple-700'
+                            }">
+                                <i class="fa-solid ${isProj ? 'fa-video' : 'fa-door-open'}"></i>
+                            </div>
+                            <div>
+                                <div class="flex items-center gap-1.5">
+                                    <span class="text-[10px] font-mono font-bold px-1.5 py-0.5 rounded bg-slate-100 text-slate-600">${fac.id}</span>
+                                    <span class="text-[10px] font-semibold text-slate-400 uppercase">${fac.category}</span>
+                                </div>
+                                <h3 class="font-bold text-sm text-slate-800 mt-1">${fac.name}</h3>
+                                <p class="text-[11px] text-slate-500 mt-0.5"><i class="fa-solid fa-location-dot mr-1"></i>${fac.location}</p>
+                                ${
+                                    activeLoan
+                                        ? `<p class="text-[11px] text-blue-700 font-medium mt-1.5 bg-blue-100/70 px-2 py-0.5 rounded inline-block">Dipinjam s.d. ${activeLoan.jam_selesai} WIB</p>`
+                                        : ''
+                                }
+                            </div>
+                        </div>
+                        <span class="shrink-0 px-2.5 py-1 rounded-full text-[11px] font-bold ${
+                            activeLoan ? 'bg-blue-100 text-blue-800' : 'bg-emerald-100 text-emerald-800'
+                        }">
+                            ${activeLoan ? 'Dipinjam' : 'Tersedia'}
+                        </span>
+                    </div>
+                `;
+            }).join('');
+        }
+
+        function renderPublicSchedule() {
+            const tbody = document.getElementById('public-schedule-body');
+            const query = (document.getElementById('public-search-input').value || '').toLowerCase();
+
+            const list = loans.filter(item =>
+                item.nama.toLowerCase().includes(query) ||
+                item.facilityName.toLowerCase().includes(query) ||
+                item.fakultas.toLowerCase().includes(query)
+            );
+
+            if (list.length === 0) {
+                tbody.innerHTML = `<tr><td colspan="4" class="py-8 text-center text-xs text-slate-500">Belum ada jadwal peminjaman yang cocok.</td></tr>`;
+                return;
+            }
+
+            tbody.innerHTML = list.map(loan => `
+                <tr class="hover:bg-slate-50/80 transition">
+                    <td class="py-3.5 px-4 align-top">
+                        <div class="font-bold text-xs sm:text-sm text-slate-800">${escapeHtml(loan.nama)}</div>
+                        <div class="text-[11px] text-uinsu-primary font-medium">${escapeHtml(loan.fakultas)}</div>
+                    </td>
+                    <td class="py-3.5 px-4 align-top">
+                        <div class="font-semibold text-xs sm:text-sm text-slate-800">${escapeHtml(loan.facilityName)}</div>
+                        <div class="text-[11px] text-slate-500">${escapeHtml(loan.keperluan)}</div>
+                    </td>
+                    <td class="py-3.5 px-4 align-top whitespace-nowrap">
+                        <div class="text-xs font-semibold text-slate-700">${formatDateIndo(loan.tanggal)}</div>
+                        <div class="text-[11px] text-slate-500">${loan.jam_mulai} – ${loan.jam_selesai} WIB</div>
+                        ${getTimeStatusBadge(loan)}
+                    </td>
+                    <td class="py-3.5 px-4 align-top whitespace-nowrap">
+                        ${renderStatusBadge(loan.status)}
+                    </td>
+                </tr>
+            `).join('');
+        }
+
+        function renderAdminLoans() {
+            if (!isAdminAuthenticated) return;
+
+            const tbody = document.getElementById('admin-table-body');
+            const emptyState = document.getElementById('admin-empty-state');
+            const search = (document.getElementById('admin-search-input').value || '').toLowerCase();
+            const statusFilter = document.getElementById('admin-status-filter').value;
 
             const filtered = loans.filter(item => {
                 const matchSearch =
@@ -636,30 +1145,27 @@
             emptyState.classList.add('hidden');
 
             filtered.forEach(loan => {
-                let badgeHtml = '';
+                const durationMins = timeToMinutes(loan.jam_selesai) - timeToMinutes(loan.jam_mulai);
                 let actionHtml = '';
 
                 if (loan.status === 'Menunggu') {
-                    badgeHtml = `<span class="inline-flex items-center gap-1 px-2.5 py-1 rounded-full text-xs font-semibold bg-amber-100 text-amber-800 border border-amber-200"><i class="fa-solid fa-clock text-[10px]"></i> Menunggu</span>`;
                     actionHtml = `
                         <div class="flex items-center justify-end gap-1.5">
-                            <button onclick="approveLoan('${loan.id}')" title="Setujui Peminjaman" class="px-2.5 py-1.5 rounded-lg bg-uinsu-secondary hover:bg-uinsu-primary text-white text-xs font-semibold transition shadow-xs cursor-pointer flex items-center gap-1">
+                            <button type="button" onclick="approveLoan('${loan.id}')" class="px-2.5 py-1.5 rounded-lg bg-uinsu-secondary hover:bg-uinsu-primary text-white text-xs font-semibold transition cursor-pointer inline-flex items-center gap-1">
                                 <i class="fa-solid fa-check"></i> Setujui
                             </button>
-                            <button onclick="deleteLoan('${loan.id}')" title="Tolak / Hapus" class="p-1.5 rounded-lg bg-red-50 hover:bg-red-100 text-red-600 text-xs transition cursor-pointer">
-                                <i class="fa-solid fa-trash-can"></i>
+                            <button type="button" onclick="rejectLoan('${loan.id}')" class="px-2.5 py-1.5 rounded-lg bg-red-50 hover:bg-red-100 text-red-700 border border-red-200 text-xs font-semibold transition cursor-pointer inline-flex items-center gap-1">
+                                <i class="fa-solid fa-xmark"></i> Tolak
                             </button>
                         </div>
                     `;
                 } else if (loan.status === 'Dipinjam') {
-                    badgeHtml = `<span class="inline-flex items-center gap-1 px-2.5 py-1 rounded-full text-xs font-semibold bg-blue-100 text-blue-800 border border-blue-200"><i class="fa-solid fa-spinner fa-spin text-[10px]"></i> Dipinjam</span>`;
                     actionHtml = `
-                        <button onclick="returnLoan('${loan.id}')" class="px-2.5 py-1.5 rounded-lg bg-slate-800 hover:bg-slate-900 text-white text-xs font-semibold transition shadow-xs cursor-pointer inline-flex items-center gap-1">
+                        <button type="button" onclick="returnLoan('${loan.id}')" class="px-2.5 py-1.5 rounded-lg bg-slate-800 hover:bg-slate-900 text-white text-xs font-semibold transition cursor-pointer inline-flex items-center gap-1">
                             <i class="fa-solid fa-rotate-left"></i> Kembalikan
                         </button>
                     `;
                 } else {
-                    badgeHtml = `<span class="inline-flex items-center gap-1 px-2.5 py-1 rounded-full text-xs font-semibold bg-emerald-100 text-emerald-800 border border-emerald-200"><i class="fa-solid fa-circle-check text-[10px]"></i> Dikembalikan</span>`;
                     actionHtml = `<span class="text-xs text-slate-400 italic">Selesai</span>`;
                 }
 
@@ -673,14 +1179,15 @@
                     </td>
                     <td class="py-3.5 px-4 align-top">
                         <div class="font-semibold text-slate-800 text-xs sm:text-sm">${escapeHtml(loan.facilityName)}</div>
-                        <div class="text-[11px] text-slate-500 line-clamp-2 mt-0.5" title="${escapeHtml(loan.keperluan)}">${escapeHtml(loan.keperluan)}</div>
+                        <div class="text-[11px] text-slate-500 mt-0.5">${escapeHtml(loan.keperluan)}</div>
                     </td>
                     <td class="py-3.5 px-4 align-top whitespace-nowrap">
                         <div class="text-xs font-semibold text-slate-700">${formatDateIndo(loan.tanggal)}</div>
-                        <div class="text-[11px] text-slate-500 mt-0.5"><i class="fa-regular fa-clock mr-1"></i>${loan.jam_mulai} - ${loan.jam_selesai} WIB</div>
+                        <div class="text-[11px] text-slate-500">${loan.jam_mulai} – ${loan.jam_selesai} WIB ${durationMins > 0 ? `(${formatMinutesDuration(durationMins)})` : ''}</div>
+                        ${getTimeStatusBadge(loan)}
                     </td>
                     <td class="py-3.5 px-4 align-top whitespace-nowrap">
-                        ${badgeHtml}
+                        ${renderStatusBadge(loan.status)}
                     </td>
                     <td class="py-3.5 px-4 align-top text-right whitespace-nowrap">
                         ${actionHtml}
@@ -690,63 +1197,34 @@
             });
         }
 
-        function renderInventory() {
-            const grid = document.getElementById('inventory-grid');
-            grid.innerHTML = '';
-
-            MASTER_FACILITIES.forEach(fac => {
-                const activeLoan = getActiveBorrower(fac.id);
-                const isProj = fac.category === 'Proyektor';
-
-                const card = document.createElement('div');
-                card.className = `p-4 rounded-xl border transition flex items-start justify-between gap-3 ${
-                    activeLoan
-                        ? 'bg-blue-50/40 border-blue-200'
-                        : 'bg-white border-slate-200 hover:border-uinsu-secondary/50'
-                }`;
-
-                card.innerHTML = `
-                    <div class="flex items-start gap-3">
-                        <div class="w-10 h-10 rounded-xl flex items-center justify-center shrink-0 ${
-                            isProj ? 'bg-emerald-50 text-uinsu-primary' : 'bg-purple-50 text-purple-700'
-                        }">
-                            <i class="fa-solid ${isProj ? 'fa-video' : 'fa-door-open'}"></i>
-                        </div>
-                        <div>
-                            <div class="flex items-center gap-1.5">
-                                <span class="text-[10px] font-mono font-bold px-1.5 py-0.5 rounded bg-slate-100 text-slate-600">${fac.id}</span>
-                                <span class="text-[10px] font-semibold text-slate-400 uppercase">${fac.category}</span>
-                            </div>
-                            <h3 class="font-bold text-sm text-slate-800 mt-1">${fac.name}</h3>
-                            <p class="text-[11px] text-slate-500 mt-0.5"><i class="fa-solid fa-location-dot mr-1 text-slate-400"></i>${fac.location}</p>
-                            ${
-                                activeLoan
-                                    ? `<p class="text-[11px] text-blue-700 font-medium mt-1.5 bg-blue-100/70 px-2 py-0.5 rounded inline-block">Dipinjam: ${escapeHtml(activeLoan.nama)} (${activeLoan.jam_mulai}-${activeLoan.jam_selesai})</p>`
-                                    : ''
-                            }
-                        </div>
-                    </div>
-                    <span class="shrink-0 px-2.5 py-1 rounded-full text-[11px] font-bold ${
-                        activeLoan
-                            ? 'bg-blue-100 text-blue-800'
-                            : 'bg-emerald-100 text-emerald-800'
-                    }">
-                        ${activeLoan ? 'Digunakan' : 'Ready'}
-                    </span>
-                `;
-                grid.appendChild(card);
-            });
+        function renderStatusBadge(status) {
+            if (status === 'Menunggu') {
+                return `<span class="inline-flex items-center gap-1 px-2.5 py-1 rounded-full text-xs font-semibold bg-amber-100 text-amber-900 border border-amber-200"><i class="fa-solid fa-clock text-[10px]"></i> Menunggu</span>`;
+            }
+            if (status === 'Dipinjam') {
+                return `<span class="inline-flex items-center gap-1 px-2.5 py-1 rounded-full text-xs font-semibold bg-blue-100 text-blue-800 border border-blue-200"><i class="fa-solid fa-spinner text-[10px]"></i> Dipinjam</span>`;
+            }
+            if (status === 'Ditolak') {
+                return `<span class="inline-flex items-center gap-1 px-2.5 py-1 rounded-full text-xs font-semibold bg-red-100 text-red-800 border border-red-200"><i class="fa-solid fa-circle-xmark text-[10px]"></i> Ditolak</span>`;
+            }
+            return `<span class="inline-flex items-center gap-1 px-2.5 py-1 rounded-full text-xs font-semibold bg-emerald-100 text-emerald-800 border border-emerald-200"><i class="fa-solid fa-circle-check text-[10px]"></i> Dikembalikan</span>`;
         }
 
         function refreshUI() {
             updateStats();
             populateFacilityDropdown();
-            renderLoans();
-            renderInventory();
+            updateDurationPreview();
+            updateSelectedFacilitySchedule();
+            if (currentView === 'ketersediaan') {
+                renderPublicInventory();
+                renderPublicSchedule();
+            } else if (currentView === 'admin' && isAdminAuthenticated) {
+                renderAdminLoans();
+            }
         }
 
         // ==========================================
-        // 4. AKSI FORM & ADMIN WORKFLOW
+        // 6. SUBMIT PENGAJUAN & AKSI ADMIN
         // ==========================================
         document.getElementById('loan-form').addEventListener('submit', function(e) {
             e.preventDefault();
@@ -761,19 +1239,15 @@
             const jam_selesai = document.getElementById('jam_selesai').value;
             const keperluan = document.getElementById('keperluan').value.trim();
 
-            if (!facilityId) {
-                showToast('Silakan pilih sarana/prasarana terlebih dahulu!', 'error');
-                return;
-            }
-
-            if (jam_selesai <= jam_mulai) {
-                showToast('Jam selesai harus lebih akhir dari jam mulai!', 'error');
+            const check = validateBookingTime(tanggal, jam_mulai, jam_selesai, facilityId);
+            if (!check.valid) {
+                showToast(check.message, 'error');
                 return;
             }
 
             const selectedFac = MASTER_FACILITIES.find(f => f.id === facilityId);
 
-            const newLoan = {
+            loans.unshift({
                 id: 'TRX-' + Date.now().toString().slice(-6),
                 nama,
                 nim,
@@ -786,103 +1260,87 @@
                 jam_selesai,
                 keperluan,
                 status: 'Menunggu'
-            };
+            });
 
-            loans.unshift(newLoan);
             saveData();
             refreshUI();
 
-            // Reset sebagian field form agar praktis untuk input berikutnya
             document.getElementById('nama').value = '';
             document.getElementById('nim').value = '';
             document.getElementById('no_hp').value = '';
             document.getElementById('keperluan').value = '';
 
-            showToast('Pengajuan berhasil dikirim! Silakan klik "Setujui" di tabel untuk demo verifikasi admin.', 'success');
+            showToast('Pengajuan peminjaman berhasil dikirim dan menunggu verifikasi admin.', 'success');
         });
 
         function approveLoan(id) {
+            if (!isAdminAuthenticated) {
+                openAdminLoginModal();
+                return;
+            }
             const loan = loans.find(l => l.id === id);
             if (!loan) return;
 
-            // Cek apakah unit sedang digunakan
             if (isFacilityInUse(loan.facilityId)) {
-                showToast(`Gagal! ${loan.facilityName} sedang dipinjam orang lain. Selesaikan pengembalian dulu.`, 'error');
+                showToast(`Gagal! ${loan.facilityName} sedang digunakan sesi lain.`, 'error');
                 return;
             }
 
             loan.status = 'Dipinjam';
             saveData();
             refreshUI();
-            showToast(`Peminjaman ${loan.facilityName} oleh ${loan.nama} telah DISETUJUI!`, 'success');
+            showToast(`Peminjaman ${loan.facilityName} oleh ${loan.nama} disetujui.`, 'success');
+        }
+
+        function rejectLoan(id) {
+            if (!isAdminAuthenticated) {
+                openAdminLoginModal();
+                return;
+            }
+            const loan = loans.find(l => l.id === id);
+            if (!loan) return;
+
+            loan.status = 'Ditolak';
+            saveData();
+            refreshUI();
+            showToast(`Pengajuan ${loan.nama} ditolak.`, 'info');
         }
 
         function returnLoan(id) {
+            if (!isAdminAuthenticated) {
+                openAdminLoginModal();
+                return;
+            }
             const loan = loans.find(l => l.id === id);
             if (!loan) return;
 
             loan.status = 'Dikembalikan';
             saveData();
             refreshUI();
-            showToast(`${loan.facilityName} telah ditandai DIKEMBALIKAN & berstatus Ready!`, 'info');
+            showToast(`${loan.facilityName} telah dikembalikan dan tersedia kembali.`, 'success');
         }
 
-        function deleteLoan(id) {
-            loans = loans.filter(l => l.id !== id);
-            saveData();
-            refreshUI();
-            showToast('Pengajuan peminjaman dihapus.', 'info');
-        }
+        function exportLoansCSV() {
+            if (!isAdminAuthenticated) return;
+            const headers = ['ID', 'Nama Peminjam', 'NIM/NIP', 'No HP', 'Fakultas/Unit', 'Fasilitas', 'Tanggal', 'Jam Mulai', 'Jam Selesai', 'Status', 'Keperluan'];
+            const rows = loans.map(l => [
+                l.id, l.nama, l.nim, l.no_hp, l.fakultas, l.facilityName, l.tanggal, l.jam_mulai, l.jam_selesai, l.status, l.keperluan
+            ].map(val => `"${String(val || '').replace(/"/g, '""')}"`).join(','));
 
-        // ==========================================
-        // 5. TAB NAVIGATION RESPONSIVE
-        // ==========================================
-        function switchTab(tab) {
-            const secForm = document.getElementById('section-form');
-            const secMon = document.getElementById('section-monitoring');
-            const secInv = document.getElementById('section-inventory');
-
-            // Reset tombol aktif
-            document.querySelectorAll('.tab-btn').forEach(btn => {
-                btn.classList.remove('bg-uinsu-primary', 'text-white', 'shadow-sm');
-                btn.classList.add('text-slate-600', 'hover:bg-slate-100');
-            });
-            const activeBtn = document.getElementById('tab-' + tab);
-            activeBtn.classList.add('bg-uinsu-primary', 'text-white', 'shadow-sm');
-            activeBtn.classList.remove('text-slate-600', 'hover:bg-slate-100');
-
-            if (tab === 'all') {
-                secForm.classList.remove('hidden', 'lg:col-span-12');
-                secForm.classList.add('lg:col-span-5');
-                secMon.parentElement.classList.remove('lg:col-span-12');
-                secMon.parentElement.classList.add('lg:col-span-7');
-                secMon.classList.remove('hidden');
-                secInv.classList.remove('hidden');
-            } else if (tab === 'form') {
-                secForm.classList.remove('hidden', 'lg:col-span-5');
-                secForm.classList.add('lg:col-span-12');
-                secMon.classList.add('hidden');
-                secInv.classList.add('hidden');
-            } else if (tab === 'monitoring') {
-                secForm.classList.add('hidden');
-                secMon.parentElement.classList.remove('lg:col-span-7');
-                secMon.parentElement.classList.add('lg:col-span-12');
-                secMon.classList.remove('hidden');
-                secInv.classList.add('hidden');
-            } else if (tab === 'inventory') {
-                secForm.classList.add('hidden');
-                secMon.parentElement.classList.remove('lg:col-span-7');
-                secMon.parentElement.classList.add('lg:col-span-12');
-                secMon.classList.add('hidden');
-                secInv.classList.remove('hidden');
-            }
+            const csvContent = '\uFEFF' + [headers.join(','), ...rows].join('\n');
+            const blob = new Blob([csvContent], { type: 'text/csv;charset=utf-8;' });
+            const url = URL.createObjectURL(blob);
+            const a = document.createElement('a');
+            a.href = url;
+            a.download = `Rekap_Peminjaman_SIM_UINSU_${new Date().toISOString().slice(0, 10)}.csv`;
+            a.click();
+            URL.revokeObjectURL(url);
+            showToast('File CSV berhasil diunduh.', 'success');
         }
 
         // ==========================================
-        // 6. QR CODE GENERATOR MODAL
+        // 7. QR CODE GENERATOR ("PEMINJAMAN SIM")
         // ==========================================
-        let qrInstance = null;
-
         function openQRModal() {
             document.getElementById('qr-modal').classList.remove('hidden');
             generateQRCode();
@@ -894,16 +1352,45 @@
 
         function generateQRCode() {
             const container = document.getElementById('qrcode-box');
-            const urlText = document.getElementById('qr-url-input').value.trim() || 'https://sim-sarpras-uinsu.netlify.app';
+            const urlInput = document.getElementById('qr-url-input');
+            const rawUrl = (urlInput.value || '').trim();
+            const qrValue = rawUrl || 'https://harahaphilman870-jpg.github.io/Web-Peminjaman/';
+
             container.innerHTML = '';
-            qrInstance = new QRCode(container, {
-                text: urlText,
-                width: 180,
-                height: 180,
-                colorDark: '#0a3622',
-                colorLight: '#ffffff',
-                correctLevel: QRCode.CorrectLevel.H
-            });
+
+            if (typeof QRCode !== 'undefined') {
+                try {
+                    new QRCode(container, {
+                        text: qrValue,
+                        width: 176,
+                        height: 176,
+                        colorDark: '#0a3622',
+                        colorLight: '#ffffff',
+                        correctLevel: QRCode.CorrectLevel.M
+                    });
+                    return;
+                } catch (e) {
+                    console.warn('QRCode.js fallback ke canvas:', e);
+                }
+            }
+
+            // Fallback canvas sederhana jika pustaka eksternal belum termuat
+            const canvas = document.createElement('canvas');
+            canvas.width = 176;
+            canvas.height = 176;
+            const ctx = canvas.getContext('2d');
+            ctx.fillStyle = '#ffffff';
+            ctx.fillRect(0, 0, 176, 176);
+            ctx.strokeStyle = '#0F5132';
+            ctx.lineWidth = 4;
+            ctx.strokeRect(10, 10, 156, 156);
+            ctx.fillStyle = '#0F5132';
+            ctx.font = 'bold 11px Inter, sans-serif';
+            ctx.textAlign = 'center';
+            ctx.fillText('PEMINJAMAN SIM', 88, 82);
+            ctx.font = '10px monospace';
+            ctx.fillText(qrValue.slice(0, 24), 88, 102);
+            container.appendChild(canvas);
         }
 
         function downloadQRImage() {
@@ -919,15 +1406,15 @@
 
             if (dataUrl) {
                 const link = document.createElement('a');
-                link.download = 'QR_Dashboard_SIM_Sarpras_UINSU.png';
+                link.download = 'QR_PEMINJAMAN_SIM_UINSU.png';
                 link.href = dataUrl;
                 link.click();
-                showToast('Gambar QR Code berhasil diunduh! Siap disisipkan ke Word.', 'success');
+                showToast('Gambar QR Code berhasil diunduh.', 'success');
             }
         }
 
         // ==========================================
-        // 7. HELPER & TOAST NOTIFICATION
+        // 8. HELPER & TOAST
         // ==========================================
         function showToast(message, type = 'success') {
             const container = document.getElementById('toast-container');
@@ -936,13 +1423,13 @@
             const styles = {
                 success: 'bg-uinsu-dark text-white border-l-4 border-uinsu-gold',
                 error: 'bg-red-800 text-white border-l-4 border-red-300',
-                info: 'bg-slate-800 text-white border-l-4 border-blue-400'
+                info: 'bg-slate-800 text-white border-l-4 border-amber-400'
             };
 
             const icons = {
                 success: 'fa-circle-check text-uinsu-gold',
                 error: 'fa-circle-exclamation text-red-300',
-                info: 'fa-circle-info text-blue-300'
+                info: 'fa-circle-info text-amber-300'
             };
 
             toast.className = `pointer-events-auto p-3.5 rounded-xl shadow-xl text-xs font-medium flex items-center gap-3 fade-in ${styles[type] || styles.info}`;
@@ -956,7 +1443,7 @@
                 toast.style.opacity = '0';
                 toast.style.transition = 'opacity 0.3s ease';
                 setTimeout(() => toast.remove(), 300);
-            }, 4000);
+            }, 3800);
         }
 
         function formatDateIndo(dateStr) {
@@ -976,11 +1463,14 @@
                 .replace(/"/g, '&quot;');
         }
 
-        // Inisialisasi saat halaman dimuat
         window.onload = function() {
             document.getElementById('tanggal').value = new Date().toISOString().split('T')[0];
             loadData();
             refreshUI();
+            setInterval(() => {
+                if (currentView === 'ketersediaan') renderPublicSchedule();
+                if (currentView === 'admin' && isAdminAuthenticated) renderAdminLoans();
+            }, 60000);
         };
     </script>
 </body>
