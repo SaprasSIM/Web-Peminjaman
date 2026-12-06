@@ -3,7 +3,7 @@
 <head>
   <meta charset="UTF-8" />
   <meta name="viewport" content="width=device-width, initial-scale=1.0" />
-  <title>PEMINJAMAN SIM — Sarana &amp; Prasarana UIN Sumatera Utara</title>
+  <title>PEMINJAMAN SIM — Tata Usaha Fakultas Sains &amp; Teknologi UINSU</title>
   <style>
     :root {
       --bg: #f3f6f4;
@@ -899,26 +899,26 @@
   <header class="topbar">
     <div class="topbar-inner">
       <div class="brand">
-        <div class="uinsu-logo-box" title="Universitas Islam Negeri Sumatera Utara Medan">
+        <div class="uinsu-logo-box" title="Fakultas Sains dan Teknologi — UIN Sumatera Utara">
           <img
             src="https://upload.wikimedia.org/wikipedia/commons/thumb/3/3c/Logo_UIN_Sumatera_Utara.png/240px-Logo_UIN_Sumatera_Utara.png"
-            alt="Logo UIN Sumatera Utara Medan"
+            alt="Logo UIN Sumatera Utara"
             onerror="this.onerror=null;this.src='data:image/svg+xml;utf8,<svg xmlns=%22http://www.w3.org/2000/svg%22 viewBox=%220 0 100 100%22><circle cx=%2250%22 cy=%2250%22 r=%2246%22 fill=%22%230f5132%22 stroke=%22%23d97706%22 stroke-width=%225%22/><text x=%2250%22 y=%2256%22 font-size=%2222%22 font-family=%22Arial%22 font-weight=%22bold%22 fill=%22%23ffffff%22 text-anchor=%22middle%22>UINSU</text></svg>';"
           />
         </div>
         <div>
           <div class="brand-badges">
-            <span class="badge">UIN SUMATERA UTARA MEDAN</span>
+            <span class="badge">FAKULTAS SAINS &amp; TEKNOLOGI • UINSU</span>
             <span class="badge badge-outline">Operasional 07:30 – 18:00 WIB • Maks. 4 Jam</span>
           </div>
-          <h1>PEMINJAMAN SIM — Sarana &amp; Prasarana</h1>
-          <p>Sistem Pengelolaan Proyektor (Infokus), Perangkat &amp; Ruangan Kampus</p>
+          <h1>PEMINJAMAN SIM — Tata Usaha Fakultas</h1>
+          <p>Sistem Pengelolaan Proyektor (Infokus), Perangkat &amp; Ruangan Fakultas Sains dan Teknologi</p>
         </div>
       </div>
 
       <div class="topbar-actions">
         <button type="button" class="btn-qr" onclick="openQrModal()">▦ QR Code</button>
-        <button type="button" class="btn-admin-top" onclick="openAdminPortal()">🔒 Dashboard Admin</button>
+        <button type="button" class="btn-admin-top" onclick="openAdminPortal()">🔒 Dashboard Admin TU</button>
         <button type="button" class="btn-reset" onclick="resetDemoData()">↻ Reset Demo</button>
       </div>
     </div>
@@ -931,12 +931,12 @@
         <img
           class="campus-thumb"
           src="https://uinsu.ac.id/wp-content/uploads/2023/08/kampus-uinsu.jpg"
-          alt="Gedung Kampus UIN Sumatera Utara Medan"
+          alt="Gedung Kampus IV UIN Sumatera Utara Tuntungan"
           onerror="this.style.display='none'"
         />
         <div>
-          <h3>Subbag Perlengkapan &amp; Sarpras — Kampus IV UIN Sumatera Utara Tuntungan</h3>
-          <p>Jl. Lap. Golf No. 120, Kp. Tengah, Kec. Pancur Batu, Kab. Deli Serdang • Layanan Peminjaman Terpadu</p>
+          <h3>Tata Usaha (TU) Fakultas Sains dan Teknologi — Kampus IV UINSU Tuntungan</h3>
+          <p>Jl. Lap. Golf No. 120, Kp. Tengah, Kec. Pancur Batu, Kab. Deli Serdang • Layanan Sarpras Tingkat Fakultas</p>
         </div>
       </div>
       <div class="live-clock" id="liveClock">Memuat waktu...</div>
@@ -957,12 +957,12 @@
       <div class="kpi-card blue">
         <div class="kpi-label">Menunggu Verifikasi</div>
         <div class="kpi-value" id="kpiPending">0</div>
-        <div class="kpi-sub">Antrean admin</div>
+        <div class="kpi-sub">Antrean admin TU</div>
       </div>
       <div class="kpi-card">
         <div class="kpi-label">Ruangan &amp; Lainnya</div>
         <div class="kpi-value" id="kpiRoomAvail">-</div>
-        <div class="kpi-sub" id="kpiRoomSub">Aula, Lab &amp; Perangkat</div>
+        <div class="kpi-sub" id="kpiRoomSub">Lab, Ruang Sidang &amp; Perangkat</div>
       </div>
     </section>
 
@@ -971,7 +971,7 @@
       <div class="tabs">
         <button type="button" class="tab-btn active" id="tabBtnForm" onclick="switchTab('form')">✎ Form Pengajuan</button>
         <button type="button" class="tab-btn" id="tabBtnPublic" onclick="switchTab('public')">🗓 Ketersediaan &amp; Jadwal Publik</button>
-        <button type="button" class="tab-btn" id="tabBtnAdmin" onclick="openAdminPortal()">🔐 Monitoring &amp; Admin</button>
+        <button type="button" class="tab-btn" id="tabBtnAdmin" onclick="openAdminPortal()">🔐 Monitoring &amp; Admin TU</button>
       </div>
       <div style="display:flex;align-items:center;gap:8px;flex-wrap:wrap;">
         <div id="syncStatusBadge" class="admin-pill locked" title="Status sinkronisasi lintas perangkat">
@@ -987,12 +987,12 @@
     <section id="viewForm">
       <div class="card">
         <div class="card-header">
-          <h2>Form Pengajuan Peminjaman Sarpras</h2>
-          <p>Isi identitas, pilih fasilitas/ruangan, dan atur waktu penggunaan (07:30 – 18:00 WIB, maksimal 4 jam)</p>
+          <h2>Form Pengajuan Peminjaman Sarpras Fakultas</h2>
+          <p>Isi identitas, pilih fasilitas/ruangan fakultas, dan atur waktu penggunaan (07:30 – 18:00 WIB, maksimal 4 jam)</p>
         </div>
         <div class="card-body">
           <div class="hint-box">
-            <strong>Aturan Waktu Peminjaman:</strong> Jam operasional layanan dimulai pukul <strong>07:30</strong> hingga <strong>18:00 WIB</strong> dengan durasi maksimal <strong>4 jam</strong> per pengajuan dan otomatis menolak jadwal yang bentrok.
+            <strong>Aturan Waktu Peminjaman:</strong> Jam operasional layanan Tata Usaha Fakultas dimulai pukul <strong>07:30</strong> hingga <strong>18:00 WIB</strong> dengan durasi maksimal <strong>4 jam</strong> per pengajuan dan otomatis menolak jadwal yang bentrok.
           </div>
 
           <div id="formAlert" class="alert"></div>
@@ -1012,21 +1012,21 @@
                 <input type="text" id="borrowerPhone" placeholder="Contoh: 0812-6543-9870" required />
               </div>
               <div class="form-group">
-                <label for="borrowerUnit">Fakultas / Program Studi / Unit *</label>
+                <label for="borrowerUnit">Program Studi / Unit (FST) *</label>
                 <select id="borrowerUnit" required>
-                  <option value="Fakultas Sains &amp; Teknologi - Ilmu Komputer">Fakultas Sains &amp; Teknologi - Ilmu Komputer</option>
-                  <option value="Fakultas Sains &amp; Teknologi - Sistem Informasi">Fakultas Sains &amp; Teknologi - Sistem Informasi</option>
-                  <option value="Fakultas Sains &amp; Teknologi - Matematika">Fakultas Sains &amp; Teknologi - Matematika</option>
-                  <option value="Fakultas Ilmu Tarbiyah &amp; Keguruan">Fakultas Ilmu Tarbiyah &amp; Keguruan</option>
-                  <option value="Fakultas Dakwah &amp; Komunikasi">Fakultas Dakwah &amp; Komunikasi</option>
-                  <option value="Fakultas Ekonomi &amp; Bisnis Islam">Fakultas Ekonomi &amp; Bisnis Islam</option>
-                  <option value="Unit / Lembaga / Dosen / Tendik">Unit / Lembaga / Dosen / Tendik</option>
+                  <option value="Ilmu Komputer — FST">Ilmu Komputer — FST</option>
+                  <option value="Sistem Informasi — FST">Sistem Informasi — FST</option>
+                  <option value="Matematika — FST">Matematika — FST</option>
+                  <option value="Biologi — FST">Biologi — FST</option>
+                  <option value="Fisika — FST">Fisika — FST</option>
+                  <option value="HMJ / SEMA / DEMA — FST">HMJ / SEMA / DEMA — FST</option>
+                  <option value="Dosen / Tendik — FST">Dosen / Tendik — FST</option>
                 </select>
               </div>
 
               <!-- Categorized Dropdown with Green & Red Status Dots -->
               <div class="form-group full">
-                <label id="facilitySelectLabel">Pilih Sarana / Prasarana (Terpisah per Kategori) *</label>
+                <label id="facilitySelectLabel">Pilih Sarana / Prasarana Fakultas (Terpisah per Kategori) *</label>
                 <input type="hidden" id="facilitySelect" required />
                 <div class="custom-select-wrap" id="customFacilityDropdown">
                   <button type="button" class="custom-select-trigger" id="facilityTrigger" aria-labelledby="facilitySelectLabel" onclick="toggleFacilityMenu()">
@@ -1062,7 +1062,7 @@
               <textarea id="purpose" rows="2" placeholder="Contoh: Presentasi Tugas Mata Kuliah Sistem Informasi Manajemen" required></textarea>
             </div>
 
-            <button type="submit" class="btn-submit">➤ Ajukan Peminjaman Sekarang</button>
+            <button type="submit" class="btn-submit">➤ Ajukan Peminjaman ke TU Fakultas</button>
           </form>
         </div>
       </div>
@@ -1135,7 +1135,7 @@
     <section id="viewAdmin" class="card hidden">
       <div class="card-header light">
         <div>
-          <h2>Portal Verifikasi &amp; Monitoring Admin</h2>
+          <h2>Portal Verifikasi &amp; Monitoring Admin TU Fakultas</h2>
           <p>Kelola persetujuan pengajuan, status pengembalian unit, dan unduh rekap CSV</p>
         </div>
         <div id="adminToolbar" class="action-btns hidden">
@@ -1146,8 +1146,8 @@
 
       <div class="card-body">
         <div id="adminLockScreen" class="lock-box">
-          <h3>🔒 Akses Khusus Administrator</h3>
-          <p>Masukkan kata sandi admin untuk membuka panel verifikasi dan pengembalian fasilitas.</p>
+          <h3>🔒 Akses Khusus Staf Tata Usaha (TU)</h3>
+          <p>Masukkan kata sandi admin TU Fakultas untuk membuka panel verifikasi dan pengembalian fasilitas.</p>
           <div id="adminLoginAlert" class="alert error"></div>
           <form onsubmit="handleAdminLogin(event)" class="lock-row">
             <input type="password" id="adminPasswordInput" placeholder="Masukkan password admin..." required />
@@ -1188,8 +1188,8 @@
   </main>
 
   <footer class="footer">
-    <div><strong>PEMINJAMAN SIM</strong> • Fakultas Sains dan Teknologi — Universitas Islam Negeri Sumatera Utara Medan</div>
-    <div>Sistem Informasi Manajemen Peminjaman Sarana &amp; Prasarana Kampus</div>
+    <div><strong>PEMINJAMAN SIM</strong> • Tata Usaha Fakultas Sains dan Teknologi — UIN Sumatera Utara (Kampus IV Tuntungan)</div>
+    <div>Sistem Informasi Manajemen Peminjaman Sarana &amp; Prasarana Tingkat Fakultas</div>
   </footer>
 
   <!-- Modal QR Code -->
@@ -1217,17 +1217,17 @@
   <div id="adminModal" class="modal-backdrop" onclick="backdropClose(event, 'adminModal')">
     <div class="modal" role="dialog" aria-modal="true" aria-labelledby="adminModalTitle">
       <div class="modal-head">
-        <h3 id="adminModalTitle">🔒 Login Portal Admin</h3>
+        <h3 id="adminModalTitle">🔒 Login Portal Admin TU Fakultas</h3>
         <button type="button" class="modal-close" onclick="closeModal('adminModal')" aria-label="Tutup">×</button>
       </div>
       <div class="modal-body" style="text-align:left;">
         <p style="font-size:13px;color:var(--muted);margin-bottom:12px;">
-          Masukkan kata sandi petugas sarana &amp; prasarana untuk membuka halaman admin.
+          Masukkan kata sandi staf Tata Usaha (TU) Fakultas untuk membuka halaman verifikasi peminjaman.
         </p>
         <div id="modalAdminAlert" class="alert error"></div>
         <form onsubmit="handleModalAdminLogin(event)">
           <div class="form-group">
-            <label for="modalAdminPass">Kata Sandi Admin</label>
+            <label for="modalAdminPass">Kata Sandi Admin TU</label>
             <input type="password" id="modalAdminPass" placeholder="Masukkan kata sandi" required />
           </div>
           <button type="submit" class="btn-submit">Buka Halaman Admin</button>
@@ -1237,7 +1237,7 @@
   </div>
 
   <script>
-    const STORAGE_KEY = "peminjaman_sim_uinsu_v7_clean";
+    const STORAGE_KEY = "peminjaman_sim_fst_uinsu_v8";
     const ADMIN_PASS = "admin123";
     const OPERATIONAL_START = "07:30";
     const OPERATIONAL_END = "18:00";
@@ -1245,28 +1245,28 @@
 
     const CATEGORIES = [
       { key: "Fasilitas", label: "📽️ Fasilitas (Proyektor / Infokus)" },
-      { key: "Ruangan", label: "🏫 Ruangan (Laboratorium, Ruang Sidang & Aula)" },
+      { key: "Ruangan", label: "🏫 Ruangan (Laboratorium & Ruang Sidang FST)" },
       { key: "Lain-lain", label: "🔊 Lain-lain (Sound System, Kabel HDMI & Perangkat)" }
     ];
 
     const DEFAULT_FACILITIES = [
       // Kategori: Fasilitas
-      { id: "PRJ-01", code: "INF-FST-01", name: "Proyektor Epson EB-X500 #1", category: "Fasilitas", location: "Gedung FST Lt. 2" },
-      { id: "PRJ-02", code: "INF-FST-02", name: "Proyektor Epson EB-X500 #2", category: "Fasilitas", location: "Gedung FST Lt. 2" },
-      { id: "PRJ-03", code: "INF-FST-03", name: "Proyektor BenQ MW560 #3", category: "Fasilitas", location: "Gedung FST Lt. 3" },
-      { id: "PRJ-04", code: "INF-FST-04", name: "Proyektor Epson EB-E01 #4", category: "Fasilitas", location: "Gedung FST Lt. 3" },
-      { id: "PRJ-05", code: "INF-AUP-05", name: "Proyektor Epson EB-L200 #5", category: "Fasilitas", location: "Gedung AUPK" },
+      { id: "PRJ-01", code: "INF-FST-01", name: "Proyektor Epson EB-X500 #1", category: "Fasilitas", location: "Gedung FST Lt. 2 (TU FST)" },
+      { id: "PRJ-02", code: "INF-FST-02", name: "Proyektor Epson EB-X500 #2", category: "Fasilitas", location: "Gedung FST Lt. 2 (TU FST)" },
+      { id: "PRJ-03", code: "INF-FST-03", name: "Proyektor BenQ MW560 #3", category: "Fasilitas", location: "Gedung FST Lt. 3 (TU FST)" },
+      { id: "PRJ-04", code: "INF-FST-04", name: "Proyektor Epson EB-E01 #4", category: "Fasilitas", location: "Gedung FST Lt. 3 (TU FST)" },
+      { id: "PRJ-05", code: "INF-FST-05", name: "Proyektor Epson EB-L200 #5", category: "Fasilitas", location: "Gedung FST Lt. 1 (TU FST)" },
 
       // Kategori: Ruangan
       { id: "RNG-01", code: "LAB-IK-01", name: "Laboratorium Komputer 1 (FST)", category: "Ruangan", location: "Gedung FST Lt. 3" },
       { id: "RNG-02", code: "LAB-IK-02", name: "Laboratorium Komputer 2 (FST)", category: "Ruangan", location: "Gedung FST Lt. 3" },
       { id: "RNG-03", code: "R-SID-01", name: "Ruang Sidang / Seminar FST", category: "Ruangan", location: "Gedung FST Lt. 1" },
-      { id: "RNG-04", code: "AUL-KMP-01", name: "Aula Pertemuan Kampus", category: "Ruangan", location: "Kampus IV Tuntungan" },
+      { id: "RNG-04", code: "R-RPT-01", name: "Ruang Rapat Fakultas Sains & Teknologi", category: "Ruangan", location: "Gedung FST Lt. 2" },
 
       // Kategori: Lain-lain
-      { id: "LAI-01", code: "SND-FST-01", name: "Sound System Portable & 2 Mic Wireless", category: "Lain-lain", location: "Subbag Perlengkapan FST" },
-      { id: "LAI-02", code: "SCR-FST-01", name: "Layar Proyektor Tripod 70 Inch", category: "Lain-lain", location: "Subbag Perlengkapan FST" },
-      { id: "LAI-03", code: "KBL-FST-01", name: "Paket Kabel HDMI 15m + Terminal Listrik", category: "Lain-lain", location: "Subbag Perlengkapan FST" }
+      { id: "LAI-01", code: "SND-FST-01", name: "Sound System Portable & 2 Mic Wireless", category: "Lain-lain", location: "Tata Usaha (TU) FST" },
+      { id: "LAI-02", code: "SCR-FST-01", name: "Layar Proyektor Tripod 70 Inch", category: "Lain-lain", location: "Tata Usaha (TU) FST" },
+      { id: "LAI-03", code: "KBL-FST-01", name: "Paket Kabel HDMI 15m + Terminal Listrik", category: "Lain-lain", location: "Tata Usaha (TU) FST" }
     ];
 
     function getDefaultDate() {
@@ -1279,7 +1279,6 @@
 
     // =========================================================================
     // KONFIGURASI FIREBASE REALTIME DATABASE (AGAR HP <-> LAPTOP SINKRON REAL-TIME)
-    // Ganti nilai di bawah sesuai project Firebase kamu, lalu upload ke GitHub!
     // =========================================================================
     const FIREBASE_CONFIG = {
       apiKey: "AIzaSyDqZZ6DyJPgzOP-eQneeu9qBGIAoJR50Yk",
@@ -1415,9 +1414,9 @@
       return DEFAULT_FACILITIES.find(f => f.id === id) || {
         id,
         code: "-",
-        name: "Fasilitas Kampus",
+        name: "Fasilitas Fakultas",
         category: "Fasilitas",
-        location: "UINSU"
+        location: "FST UINSU"
       };
     }
 
@@ -1591,7 +1590,7 @@
       renderAll();
 
       document.getElementById("purpose").value = "";
-      showFormAlert("success", `Berhasil! Pengajuan atas nama ${newLoan.name} (${getFacilityById(facilityId).name}) telah masuk ke daftar di bawah.`);
+      showFormAlert("success", `Berhasil! Pengajuan atas nama ${newLoan.name} (${getFacilityById(facilityId).name}) telah masuk ke daftar di bawah untuk diverifikasi TU Fakultas.`);
     }
 
     function updateLoanStatus(loanId, nextStatus) {
@@ -1653,7 +1652,7 @@
         syncAdminView();
         renderAll();
       } else {
-        alertEl.textContent = "Kata sandi admin salah. Coba kembali.";
+        alertEl.textContent = "Kata sandi admin TU salah. Coba kembali.";
         alertEl.classList.add("show");
       }
     }
@@ -1670,7 +1669,7 @@
         syncAdminView();
         renderAll();
       } else {
-        alertEl.textContent = "Kata sandi admin salah. Coba kembali.";
+        alertEl.textContent = "Kata sandi admin TU salah. Coba kembali.";
         alertEl.classList.add("show");
       }
     }
@@ -1690,7 +1689,7 @@
 
       if (state.isAdminUnlocked) {
         badge.className = "admin-pill";
-        badge.innerHTML = `<span>● Mode Admin Aktif</span><button type="button" class="btn-mini" onclick="lockAdmin()">Kunci</button>`;
+        badge.innerHTML = `<span>● Mode Admin TU Aktif</span><button type="button" class="btn-mini" onclick="lockAdmin()">Kunci</button>`;
         lockScreen.classList.add("hidden");
         panel.classList.remove("hidden");
         toolbar.classList.remove("hidden");
@@ -1891,7 +1890,7 @@
       const url = URL.createObjectURL(blob);
       const a = document.createElement("a");
       a.href = url;
-      a.download = `peminjaman_sim_uinsu_${getDefaultDate()}.csv`;
+      a.download = `peminjaman_sim_tu_fst_uinsu_${getDefaultDate()}.csv`;
       a.click();
       URL.revokeObjectURL(url);
     }
@@ -2179,7 +2178,7 @@
     function downloadQrPng() {
       const canvas = document.getElementById("qrCanvas");
       const link = document.createElement("a");
-      link.download = "qr_peminjaman_sim_uinsu.png";
+      link.download = "qr_peminjaman_sim_tu_fst_uinsu.png";
       link.href = canvas.toDataURL("image/png");
       link.click();
     }
